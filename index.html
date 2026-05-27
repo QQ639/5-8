@@ -2,129 +2,182 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<!-- บังคับเปิดใน Chrome/Browser ภายนอก เมื่อเปิดจากไลน์ -->
+<meta name="x-apple-disable-message-reformatting">
 <title>ตารางเวรทนายความอาสา</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Sarabun', 'Tahoma', sans-serif; background: #f0f4f8; color: #2d3748; font-size: 15px; }
-  
-  header { background: linear-gradient(135deg, #1a365d, #2b6cb0); color: white; padding: 18px 24px; }
-  header h1 { font-size: 1.4rem; font-weight: bold; }
-  header p { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:rgba(0,0,0,0.1)}
+body{font-family:'Sarabun','Tahoma',sans-serif;background:#f0f4f8;color:#2d3748;font-size:15px;min-height:100vh}
 
-  .controls { background: white; padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; border-bottom: 2px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-  .controls label { font-weight: 600; font-size: 0.9rem; }
-  select, input { padding: 7px 12px; border: 1.5px solid #cbd5e0; border-radius: 6px; font-size: 0.95rem; font-family: inherit; }
-  select:focus, input:focus { outline: none; border-color: #4299e1; box-shadow: 0 0 0 3px rgba(66,153,225,0.2); }
-  input[type=text] { width: 220px; }
-  .btn { padding: 7px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 600; font-family: inherit; }
-  .btn-primary { background: #3182ce; color: white; }
-  .btn-primary:hover { background: #2c5282; }
-  .btn-warning { background: #ed8936; color: white; }
-  .btn-warning:hover { background: #c05621; }
-  .btn-clear { background: #e53e3e; color: white; }
-  .btn-clear:hover { background: #9b2c2c; }
+/* OPEN IN BROWSER BANNER */
+.open-browser-bar{background:#1a365d;color:white;text-align:center;padding:10px 16px;font-size:0.82rem;display:flex;align-items:center;justify-content:center;gap:8px;position:sticky;top:0;z-index:999}
+.open-browser-bar a{color:#90cdf4;font-weight:700;text-decoration:underline}
+.open-btn{background:#3182ce;color:white;border:none;padding:6px 14px;border-radius:20px;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
 
-  .legend { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 24px; background: #f7fafc; border-bottom: 1px solid #e2e8f0; }
-  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; }
-  .legend-dot { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.15); }
-  .dot-court { background: #fefcbf; border-color: #d69e2e; }
-  .dot-samutprakarn { background: #fed7d7; border-color: #e53e3e; }
-  .dot-bankhlongsuon { background: #feebc8; border-color: #dd6b20; }
-  .dot-phrapradaeng { background: #c6f6d5; border-color: #38a169; }
-  .dot-samrongtai { background: #bee3f8; border-color: #3182ce; }
-  .dot-conflict { background: #feb2b2; border-color: #c53030; outline: 2px solid #c53030; }
+header{background:linear-gradient(135deg,#1a365d,#2b6cb0);color:white;padding:14px 16px}
+header h1{font-size:1.1rem;font-weight:bold;line-height:1.4}
+header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
 
-  .conflict-banner { display: none; background: #fff5f5; border: 2px solid #fc8181; border-radius: 8px; margin: 12px 24px; padding: 12px 16px; }
-  .conflict-banner.show { display: block; }
-  .conflict-banner h3 { color: #c53030; font-size: 1rem; margin-bottom: 8px; }
-  .conflict-item { background: white; border-left: 4px solid #fc8181; padding: 8px 12px; margin: 5px 0; border-radius: 4px; font-size: 0.88rem; line-height: 1.6; }
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#f7fafc;border-bottom:1px solid #e2e8f0}
+.leg{display:flex;align-items:center;gap:4px;font-size:0.75rem;font-weight:600}
+.dot{width:12px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,0.15);flex-shrink:0}
+.dot-court{background:#fefcbf;border-color:#d69e2e}
+.dot-samutprakarn{background:#fed7d7;border-color:#e53e3e}
+.dot-bankhlongsuon{background:#feebc8;border-color:#dd6b20}
+.dot-phrapradaeng{background:#c6f6d5;border-color:#38a169}
+.dot-samrongtai{background:#bee3f8;border-color:#3182ce}
 
-  .stats-bar { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 24px; background: #ebf8ff; border-bottom: 1px solid #bee3f8; font-size: 0.85rem; }
-  .stat { background: white; border-radius: 6px; padding: 5px 12px; border: 1px solid #90cdf4; }
-  .stat strong { color: #2b6cb0; }
+/* SEARCH BOX */
+.search-section{background:white;padding:12px;border-bottom:2px solid #e2e8f0;box-shadow:0 2px 4px rgba(0,0,0,0.05)}
+.search-wrap{position:relative;margin-bottom:10px}
+.search-wrap input{width:100%;padding:12px 16px 12px 42px;border:2px solid #cbd5e0;border-radius:10px;font-size:1rem;font-family:inherit;-webkit-appearance:none;appearance:none}
+.search-wrap input:focus{outline:none;border-color:#4299e1;box-shadow:0 0 0 3px rgba(66,153,225,0.2)}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:1.1rem;pointer-events:none}
+.clear-search{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:#e2e8f0;border:none;border-radius:50%;width:22px;height:22px;font-size:0.75rem;cursor:pointer;display:none;align-items:center;justify-content:center;font-family:inherit}
 
-  .main { padding: 16px 24px; }
-  .month-section { margin-bottom: 24px; }
-  .month-title { font-size: 1.1rem; font-weight: bold; color: #2b6cb0; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid #bee3f8; }
+/* FILTER BUTTONS */
+.filter-label{font-size:0.78rem;font-weight:700;color:#4a5568;margin-bottom:5px}
+.btn-group{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.fbtn{padding:7px 12px;border:2px solid #cbd5e0;border-radius:20px;background:white;font-size:0.8rem;font-weight:600;cursor:pointer;font-family:inherit;color:#4a5568;transition:all 0.15s;-webkit-appearance:none}
+.fbtn:active{transform:scale(0.95)}
+.fbtn.active{border-color:#2b6cb0;background:#ebf8ff;color:#2b6cb0}
+.fbtn.loc-court.active{background:#fefcbf;border-color:#d69e2e;color:#744210}
+.fbtn.loc-samutprakarn.active{background:#fed7d7;border-color:#e53e3e;color:#742a2a}
+.fbtn.loc-bankhlongsuon.active{background:#feebc8;border-color:#dd6b20;color:#744210}
+.fbtn.loc-phrapradaeng.active{background:#c6f6d5;border-color:#38a169;color:#22543d}
+.fbtn.loc-samrongtai.active{background:#bee3f8;border-color:#3182ce;color:#1a365d}
+.fbtn.conflict-btn.active{background:#fff5f5;border-color:#fc8181;color:#c53030}
 
-  table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); font-size: 0.88rem; }
-  th { background: #2b6cb0; color: white; padding: 9px 12px; text-align: left; font-weight: 600; white-space: nowrap; }
-  td { padding: 7px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-  tr:last-child td { border-bottom: none; }
-  tr:hover td { background: rgba(0,0,0,0.02); }
+/* TABS */
+.tab-bar{display:flex;background:white;border-bottom:2px solid #e2e8f0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{flex:1;min-width:90px;padding:11px 6px;border:none;background:none;cursor:pointer;font-size:0.78rem;font-weight:700;color:#718096;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:inherit;white-space:nowrap;text-align:center}
+.tab.active{color:#2b6cb0;border-bottom-color:#3182ce}
 
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; margin: 2px; border: 1px solid rgba(0,0,0,0.1); }
-  .badge-court { background: #fefcbf; color: #744210; }
-  .badge-samutprakarn { background: #fed7d7; color: #742a2a; }
-  .badge-bankhlongsuon { background: #feebc8; color: #744210; }
-  .badge-phrapradaeng { background: #c6f6d5; color: #22543d; }
-  .badge-samrongtai { background: #bee3f8; color: #1a365d; }
-  .badge-conflict { background: #fc8181; color: #63171b; font-weight: bold; animation: pulse 1s infinite; }
-  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.7; } }
+/* STATS */
+.stats-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#ebf8ff;border-bottom:1px solid #bee3f8;font-size:0.8rem}
+.stat{background:white;border-radius:6px;padding:4px 10px;border:1px solid #90cdf4}
+.stat strong{color:#2b6cb0}
 
-  .conflict-row td { background: #fff5f5 !important; }
+/* CONFLICT BANNER */
+.conflict-banner{display:none;background:#fff5f5;border:2px solid #fc8181;border-radius:8px;margin:10px 12px;padding:10px 12px}
+.conflict-banner.show{display:block}
+.conflict-banner h3{color:#c53030;font-size:0.9rem;margin-bottom:7px}
+.conflict-item{background:white;border-left:4px solid #fc8181;padding:7px 10px;margin:4px 0;border-radius:4px;font-size:0.82rem;line-height:1.7}
 
-  .no-results { text-align: center; color: #718096; padding: 40px; font-size: 1rem; }
+/* MAIN CONTENT */
+.main{padding:10px 12px}
+.month-title{font-size:1rem;font-weight:bold;color:#2b6cb0;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid #bee3f8;margin-top:16px}
+.month-title:first-child{margin-top:0}
 
-  .tab-bar { display: flex; gap: 4px; padding: 0 24px; background: white; border-bottom: 2px solid #e2e8f0; }
-  .tab { padding: 10px 20px; border: none; background: none; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: #718096; border-bottom: 3px solid transparent; margin-bottom: -2px; font-family: inherit; }
-  .tab.active { color: #2b6cb0; border-bottom-color: #3182ce; }
-  .tab:hover { color: #2b6cb0; }
+/* CARDS (mobile-friendly) */
+.card{background:white;border-radius:10px;margin-bottom:6px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-left:4px solid #e2e8f0}
+.card.conflict-card{border-left-color:#fc8181;background:#fff9f9}
+.card.loc-court{border-left-color:#d69e2e}
+.card.loc-samutprakarn{border-left-color:#e53e3e}
+.card.loc-bankhlongsuon{border-left-color:#dd6b20}
+.card.loc-phrapradaeng{border-left-color:#38a169}
+.card.loc-samrongtai{border-left-color:#3182ce}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card-name{font-weight:700;font-size:0.9rem;flex:1;line-height:1.4}
+.card-date{font-size:0.78rem;color:#718096;white-space:nowrap}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:0.75rem;font-weight:700;border:1px solid rgba(0,0,0,0.1)}
+.badge-court{background:#fefcbf;color:#744210}
+.badge-samutprakarn{background:#fed7d7;color:#742a2a}
+.badge-bankhlongsuon{background:#feebc8;color:#744210}
+.badge-phrapradaeng{background:#c6f6d5;color:#22543d}
+.badge-samrongtai{background:#bee3f8;color:#1a365d}
+.card-phone{font-size:0.82rem;color:#3182ce;font-weight:600}
+.card-phone a{color:#3182ce;text-decoration:none}
+.conflict-tag{font-size:0.72rem;background:#fc8181;color:white;padding:1px 6px;border-radius:8px;font-weight:700}
 
-  .view-panel { display: none; }
-  .view-panel.active { display: block; }
+/* BY LAWYER VIEW */
+.lawyer-card{background:white;border-radius:10px;margin-bottom:8px;padding:11px 12px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.lawyer-name{font-weight:700;font-size:0.92rem;margin-bottom:7px;color:#2d3748}
+.lawyer-duties{display:flex;flex-wrap:wrap;gap:4px}
+.duty-tag{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:8px;font-size:0.75rem;font-weight:600;border:1px solid rgba(0,0,0,0.1)}
+.duty-tag.loc-court{background:#fefcbf;color:#744210}
+.duty-tag.loc-samutprakarn{background:#fed7d7;color:#742a2a}
+.duty-tag.loc-bankhlongsuon{background:#feebc8;color:#744210}
+.duty-tag.loc-phrapradaeng{background:#c6f6d5;color:#22543d}
+.duty-tag.loc-samrongtai{background:#bee3f8;color:#1a365d}
+.duty-tag.conflict-tag-duty{background:#fc8181;color:white}
 
-  @media (max-width: 600px) {
-    .controls { gap: 8px; }
-    input[type=text] { width: 100%; }
-    .main { padding: 10px 12px; }
-    header { padding: 14px 16px; }
-  }
+.no-results{text-align:center;color:#718096;padding:40px 20px;font-size:0.95rem}
+.view-panel{display:none}
+.view-panel.active{display:block}
+
+/* CONFLICT VIEW */
+.conf-card{background:white;border-radius:10px;margin-bottom:8px;padding:11px 12px;border-left:4px solid #fc8181;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.conf-name{font-weight:700;color:#c53030;font-size:0.9rem;margin-bottom:4px}
+.conf-date{font-size:0.82rem;color:#4a5568;margin-bottom:6px}
+
+@media(min-width:600px){
+  .main{padding:14px 20px}
+  .search-section{padding:14px 20px}
+  .stats-bar{padding:8px 20px}
+  .conflict-banner{margin:10px 20px}
+}
 </style>
 </head>
 <body>
 
+<!-- แถบแจ้งเตือนให้เปิดใน browser (สำหรับผู้ใช้ LINE) -->
+<div class="open-browser-bar" id="lineBanner">
+  📱 หากปุ่มใช้งานไม่ได้ กรุณา <button class="open-btn" onclick="openInBrowser()">เปิดใน Browser</button>
+</div>
+
 <header>
-  <h1>📋 ตารางเวรทนายความอาสา – โครงการให้คำปรึกษากฎหมาย</h1>
-  <p>จังหวัดพระประแดง ปี 2569 | ศาลจังหวัด และ สภ. ในสังกัด</p>
+  <h1>📋 ตารางเวรทนายความอาสา</h1>
+  <p>โครงการให้คำปรึกษากฎหมาย | มิ.ย.–ส.ค. 2569</p>
 </header>
 
 <div class="legend">
-  <span class="legend-item"><span class="legend-dot dot-court"></span> ศาลจังหวัด</span>
-  <span class="legend-item"><span class="legend-dot dot-samutprakarn"></span> สภ. พระสมุทรเจดีย์</span>
-  <span class="legend-item"><span class="legend-dot dot-bankhlongsuon"></span> สภ. บ้านคลองสวน</span>
-  <span class="legend-item"><span class="legend-dot dot-phrapradaeng"></span> สภ. พระประแดง</span>
-  <span class="legend-item"><span class="legend-dot dot-samrongtai"></span> สภ. สำโรงใต้</span>
-  <span class="legend-item"><span class="legend-dot dot-conflict" style="outline:2px solid #c53030;"></span> ⚠️ นั่ง 2 ที่วันเดียวกัน</span>
+  <span class="leg"><span class="dot dot-court"></span>ศาลจังหวัด</span>
+  <span class="leg"><span class="dot dot-samutprakarn"></span>สภ.พระสมุทรเจดีย์</span>
+  <span class="leg"><span class="dot dot-bankhlongsuon"></span>สภ.บ้านคลองสวน</span>
+  <span class="leg"><span class="dot dot-phrapradaeng"></span>สภ.พระประแดง</span>
+  <span class="leg"><span class="dot dot-samrongtai"></span>สภ.สำโรงใต้</span>
 </div>
 
-<div class="controls">
-  <label>เดือน:</label>
-  <select id="monthFilter">
-    <option value="all">ทุกเดือน</option>
-    <option value="มิถุนายน">มิถุนายน 2569</option>
-    <option value="กรกฎาคม">กรกฎาคม 2569</option>
-    <option value="สิงหาคม">สิงหาคม 2569</option>
-  </select>
-  <label>สถานที่:</label>
-  <select id="locationFilter">
-    <option value="all">ทุกสถานที่</option>
-    <option value="court">ศาลจังหวัด</option>
-    <option value="samutprakarn">สภ. พระสมุทรเจดีย์</option>
-    <option value="bankhlongsuon">สภ. บ้านคลองสวน</option>
-    <option value="phrapradaeng">สภ. พระประแดง</option>
-    <option value="samrongtai">สภ. สำโรงใต้</option>
-  </select>
-  <input type="text" id="searchInput" placeholder="🔍 ค้นหาชื่อทนาย..." oninput="renderAll()">
-  <button class="btn btn-warning" onclick="showConflictsOnly()">⚠️ แสดงเฉพาะที่ขัดแย้ง</button>
-  <button class="btn btn-clear" onclick="clearFilters()">✕ ล้างตัวกรอง</button>
+<div class="search-section">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="พิมพ์ชื่อทนายเพื่อค้นหา..." autocomplete="off" autocorrect="off" spellcheck="false" oninput="onSearch(this)">
+    <button class="clear-search" id="clearBtn" onclick="clearSearch()">✕</button>
+  </div>
+
+  <div class="filter-label">📅 เดือน</div>
+  <div class="btn-group" id="monthBtns">
+    <button class="fbtn active" data-val="all" onclick="setMonth(this)">ทุกเดือน</button>
+    <button class="fbtn" data-val="มิถุนายน" onclick="setMonth(this)">มิถุนายน</button>
+    <button class="fbtn" data-val="กรกฎาคม" onclick="setMonth(this)">กรกฎาคม</button>
+    <button class="fbtn" data-val="สิงหาคม" onclick="setMonth(this)">สิงหาคม</button>
+  </div>
+
+  <div class="filter-label">📍 สถานที่</div>
+  <div class="btn-group" id="locBtns">
+    <button class="fbtn active" data-val="all" onclick="setLoc(this)">ทุกที่</button>
+    <button class="fbtn loc-court" data-val="court" onclick="setLoc(this)">ศาลจังหวัด</button>
+    <button class="fbtn loc-samutprakarn" data-val="samutprakarn" onclick="setLoc(this)">พระสมุทรเจดีย์</button>
+    <button class="fbtn loc-bankhlongsuon" data-val="bankhlongsuon" onclick="setLoc(this)">บ้านคลองสวน</button>
+    <button class="fbtn loc-phrapradaeng" data-val="phrapradaeng" onclick="setLoc(this)">พระประแดง</button>
+    <button class="fbtn loc-samrongtai" data-val="samrongtai" onclick="setLoc(this)">สำโรงใต้</button>
+  </div>
+
+  <div class="btn-group">
+    <button class="fbtn conflict-btn" id="conflictBtn" onclick="toggleConflict()">⚠️ แสดงเฉพาะที่ซ้ำซ้อน</button>
+    <button class="fbtn" onclick="resetAll()" style="background:#fff5f5;border-color:#fc8181;color:#c53030">✕ ล้างทั้งหมด</button>
+  </div>
 </div>
 
 <div class="tab-bar">
-  <button class="tab active" onclick="switchTab('calendar')">📅 ดูตามวัน</button>
-  <button class="tab" onclick="switchTab('bylawyer')">👤 ดูตามทนาย</button>
-  <button class="tab" onclick="switchTab('conflicts')">⚠️ ตรวจสอบซ้ำซ้อน</button>
+  <button class="tab active" id="tab-calendar" onclick="switchTab('calendar',this)">📅 ตามวัน</button>
+  <button class="tab" id="tab-bylawyer" onclick="switchTab('bylawyer',this)">👤 ตามทนาย</button>
+  <button class="tab" id="tab-conflicts" onclick="switchTab('conflicts',this)">⚠️ ซ้ำซ้อน</button>
 </div>
 
 <div id="statsBar" class="stats-bar"></div>
@@ -137,7 +190,7 @@
 </div>
 
 <script>
-// ===== RAW DATA =====
+// ===== DATA =====
 const rawData = [
 // ---- ศาลจังหวัด มิถุนายน ----
 {name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"2 มิถุนายน 2569",loc:"court",phone:"065-513-8570"},
@@ -518,11 +571,11 @@ const rawData = [
 {name:"นาย โรจ จิรัชญาเจริญ",date:"28 มิถุนายน 2569",loc:"samrongtai",phone:"063-939-7829"},
 {name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"29 มิถุนายน 2569",loc:"samrongtai",phone:"085-803-3978"},
 {name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"30 มิถุนายน 2569",loc:"samrongtai",phone:"089-925-9969"},
-// ---- สภ. สำโรงใต้ กรกฎาคม ----
+// ---- สภ. สำโรงใต้ กรกฎาคม (อัปเดต 4 ก.ค. = นางสาว สุนันทา ลิ้มศริ) ----
 {name:"นาย ปรัชญา สมบูรณ์",date:"1 กรกฎาคม 2569",loc:"samrongtai",phone:"098-9570-795"},
 {name:"นาย สาคร มนต์นำโชค",date:"2 กรกฎาคม 2569",loc:"samrongtai",phone:"099-617-7391"},
 {name:"นาย รุจิกร ไพรินทร์",date:"3 กรกฎาคม 2569",loc:"samrongtai",phone:"089-128-1517"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"4 กรกฎาคม 2569",loc:"samrongtai",phone:"085-152-1253"},
+{name:"นางสาว สุนันทา ลิ้มศริ",date:"4 กรกฎาคม 2569",loc:"samrongtai",phone:"086-043-1997"},
 {name:"นาย ไพโรจน์ พุ่มเดช",date:"5 กรกฎาคม 2569",loc:"samrongtai",phone:"081-5476-861"},
 {name:"นาย สำเริง น้อยวานิช",date:"6 กรกฎาคม 2569",loc:"samrongtai",phone:"081-558-1198"},
 {name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"7 กรกฎาคม 2569",loc:"samrongtai",phone:"086-5050-846"},
@@ -585,214 +638,205 @@ const rawData = [
 ];
 
 // ===== HELPERS =====
-const locLabel = {court:"ศาลจังหวัด", samutprakarn:"สภ.พระสมุทรเจดีย์", bankhlongsuon:"สภ.บ้านคลองสวน", phrapradaeng:"สภ.พระประแดง", samrongtai:"สภ.สำโรงใต้"};
-const months = ["มิถุนายน","กรกฎาคม","สิงหาคม"];
+const locLabel={court:"ศาลจังหวัด",samutprakarn:"สภ.พระสมุทรเจดีย์",bankhlongsuon:"สภ.บ้านคลองสวน",phrapradaeng:"สภ.พระประแดง",samrongtai:"สภ.สำโรงใต้"};
+const months=["มิถุนายน","กรกฎาคม","สิงหาคม"];
+function norm(n){return n.replace(/\s+/g,' ').trim().replace(/^(นาย|นาง|นางสาว|ว่าที่ร้อยตรี|พ\.ต\.อ\.|พ\.ต\.อ)\s*/,'').trim();}
+function getMonth(d){for(const m of months)if(d.includes(m))return m;return '';}
+function parseDN(s){const m=s.match(/(\d+)\s+(มิถุนายน|กรกฎาคม|สิงหาคม)/);if(!m)return 0;return {มิถุนายน:6,กรกฎาคม:7,สิงหาคม:8}[m[2]]*100+parseInt(m[1]);}
+function dSort(a,b){return parseDN(a)-parseDN(b);}
 
-function normName(n) { return n.replace(/\s+/g,' ').trim().replace(/^(นาย|นาง|นางสาว|ว่าที่ร้อยตรี|ว่าที่ ร\.ต\.|พ\.ต\.อ\.|พ\.ต\.อ|ว่าที่ร้อยโท)\s*/,'').trim(); }
-function getMonth(d) { for(const m of months) if(d.includes(m)) return m; return ''; }
-function dateSort(a,b) { return parseDateNum(a) - parseDateNum(b); }
-function parseDateNum(dateStr) {
-  const m = dateStr.match(/(\d+)\s+(มิถุนายน|กรกฎาคม|สิงหาคม)/);
-  if(!m) return 0;
-  const mo = {มิถุนายน:6,กรกฎาคม:7,สิงหาคม:8}[m[2]]||0;
-  return mo*100 + parseInt(m[1]);
+// Conflicts
+function findConflicts(){
+  const m={};
+  rawData.forEach(r=>{const k=norm(r.name)+'|'+r.date;if(!m[k])m[k]=[];m[k].push(r);});
+  const out=[];
+  for(const k in m){const e=m[k];const ls=[...new Set(e.map(x=>x.loc))];if(ls.length>1)out.push({key:k,entries:e,name:e[0].name,date:e[0].date,locs:ls});}
+  return out.sort((a,b)=>dSort(a.date,b.date));
 }
+const conflicts=findConflicts();
+const confKeys=new Set(conflicts.map(c=>c.key));
+function isCon(r){return confKeys.has(norm(r.name)+'|'+r.date);}
 
-// Find conflicts: same person same date different location
-function findConflicts() {
-  const byPersonDate = {};
-  rawData.forEach(r => {
-    const key = normName(r.name) + '|' + r.date;
-    if(!byPersonDate[key]) byPersonDate[key] = [];
-    byPersonDate[key].push(r);
-  });
-  const conflicts = [];
-  for(const key in byPersonDate) {
-    const entries = byPersonDate[key];
-    const locs = [...new Set(entries.map(e=>e.loc))];
-    if(locs.length > 1) conflicts.push({key, entries, name: entries[0].name, date: entries[0].date, locs});
-  }
-  return conflicts.sort((a,b) => dateSort(a.date, b.date));
-}
+// State
+let fMonth='all', fLoc='all', fSearch='', fConflict=false, activeTab='calendar';
 
-const conflicts = findConflicts();
-const conflictKeys = new Set(conflicts.map(c => c.key));
-
-function isConflict(r) {
-  return conflictKeys.has(normName(r.name)+'|'+r.date);
-}
-
-// ===== FILTERING =====
-let showConflictsOnlyFlag = false;
-
-function getFiltered() {
-  const month = document.getElementById('monthFilter').value;
-  const loc = document.getElementById('locationFilter').value;
-  const search = document.getElementById('searchInput').value.trim().toLowerCase();
-  return rawData.filter(r => {
-    if(month !== 'all' && !r.date.includes(month)) return false;
-    if(loc !== 'all' && r.loc !== loc) return false;
-    if(search && !r.name.toLowerCase().includes(search)) return false;
-    if(showConflictsOnlyFlag && !isConflict(r)) return false;
+function getFiltered(){
+  return rawData.filter(r=>{
+    if(fMonth!=='all'&&!r.date.includes(fMonth))return false;
+    if(fLoc!=='all'&&r.loc!==fLoc)return false;
+    if(fSearch&&!r.name.toLowerCase().includes(fSearch))return false;
+    if(fConflict&&!isCon(r))return false;
     return true;
   });
 }
 
-function showConflictsOnly() {
-  showConflictsOnlyFlag = true;
-  document.getElementById('monthFilter').value = 'all';
-  document.getElementById('locationFilter').value = 'all';
-  document.getElementById('searchInput').value = '';
-  switchTab('conflicts');
+// Controls
+function setMonth(btn){
+  fMonth=btn.dataset.val;
+  document.querySelectorAll('#monthBtns .fbtn').forEach(b=>b.classList.toggle('active',b===btn));
+  renderAll();
+}
+function setLoc(btn){
+  fLoc=btn.dataset.val;
+  document.querySelectorAll('#locBtns .fbtn').forEach(b=>b.classList.toggle('active',b===btn));
+  renderAll();
+}
+function onSearch(inp){
+  fSearch=inp.value.trim().toLowerCase();
+  document.getElementById('clearBtn').style.display=fSearch?'flex':'none';
+  renderAll();
+}
+function clearSearch(){
+  document.getElementById('searchInput').value='';
+  fSearch='';
+  document.getElementById('clearBtn').style.display='none';
+  renderAll();
+}
+function toggleConflict(){
+  fConflict=!fConflict;
+  document.getElementById('conflictBtn').classList.toggle('active',fConflict);
+  if(fConflict)switchTabDirect('conflicts');
+  renderAll();
+}
+function resetAll(){
+  fMonth='all';fLoc='all';fSearch='';fConflict=false;
+  document.getElementById('searchInput').value='';
+  document.getElementById('clearBtn').style.display='none';
+  document.getElementById('conflictBtn').classList.remove('active');
+  document.querySelectorAll('#monthBtns .fbtn').forEach(b=>b.classList.toggle('active',b.dataset.val==='all'));
+  document.querySelectorAll('#locBtns .fbtn').forEach(b=>b.classList.toggle('active',b.dataset.val==='all'));
   renderAll();
 }
 
-function clearFilters() {
-  showConflictsOnlyFlag = false;
-  document.getElementById('monthFilter').value = 'all';
-  document.getElementById('locationFilter').value = 'all';
-  document.getElementById('searchInput').value = '';
-  renderAll();
-}
-
-// ===== TABS =====
-let activeTab = 'calendar';
-function switchTab(tab) {
-  activeTab = tab;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
-  event && event.target && event.target.classList.add('active');
+// Tabs
+function switchTab(tab,btn){
+  activeTab=tab;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
   document.getElementById(tab+'View').classList.add('active');
-  // fix tab button active
-  document.querySelectorAll('.tab').forEach(t => {
-    if((tab==='calendar'&&t.textContent.includes('วัน'))||(tab==='bylawyer'&&t.textContent.includes('ทนาย'))||(tab==='conflicts'&&t.textContent.includes('ซ้ำ'))) t.classList.add('active');
-  });
   renderAll();
 }
-
-// ===== RENDER =====
-function renderAll() {
-  const filtered = getFiltered();
-  renderStats(filtered);
-  renderConflictBanner();
-  if(activeTab==='calendar') renderCalendar(filtered);
-  else if(activeTab==='bylawyer') renderByLawyer(filtered);
-  else renderConflictsTab();
+function switchTabDirect(tab){
+  activeTab=tab;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.id==='tab-'+tab));
+  document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(tab+'View').classList.add('active');
 }
 
-function renderStats(data) {
-  const uniq = new Set(data.map(r=>normName(r.name)));
-  const conflCount = conflicts.filter(c => {
-    const month = document.getElementById('monthFilter').value;
-    if(month!=='all' && !c.date.includes(month)) return false;
-    return true;
-  }).length;
-  document.getElementById('statsBar').innerHTML = `
-    <span class="stat">รายการทั้งหมด: <strong>${data.length}</strong></span>
-    <span class="stat">ทนายที่แสดง: <strong>${uniq.size}</strong> คน</span>
-    <span class="stat" style="background:#fff5f5;border-color:#fc8181;">⚠️ พบซ้ำซ้อน: <strong style="color:#c53030;">${conflCount}</strong> รายการ</span>
-  `;
+// Open in browser (LINE workaround)
+function openInBrowser(){
+  const url=window.location.href;
+  // Try intent URL for Android Chrome
+  const intentUrl='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+  window.location.href=intentUrl;
+  // Fallback: copy URL hint
+  setTimeout(()=>{
+    alert('กรุณาคัดลอกลิงก์นี้แล้วเปิดใน Chrome:\n'+url);
+  },500);
 }
 
-function renderConflictBanner() {
-  const banner = document.getElementById('conflictBanner');
-  if(conflicts.length === 0) { banner.classList.remove('show'); return; }
-  banner.classList.add('show');
-  banner.innerHTML = `<h3>⚠️ พบทนายที่ถูกนัดหมาย 2 สถานที่ในวันเดียวกัน (${conflicts.length} รายการ)</h3>`
-    + conflicts.map(c=>`<div class="conflict-item">
-      <strong>${c.name}</strong> — วันที่ <strong>${c.date}</strong><br>
-      ${c.locs.map(l=>`<span class="badge badge-${l}">${locLabel[l]}</span>`).join(' ')}
-    </div>`).join('');
+// Render
+function renderAll(){
+  const data=getFiltered();
+  // Stats
+  const uniq=new Set(data.map(r=>norm(r.name)));
+  const cm=conflicts.filter(c=>fMonth==='all'||c.date.includes(fMonth)).length;
+  document.getElementById('statsBar').innerHTML=
+    `<span class="stat">รายการ: <strong>${data.length}</strong></span>`+
+    `<span class="stat">ทนาย: <strong>${uniq.size}</strong> คน</span>`+
+    `<span class="stat" style="background:#fff5f5;border-color:#fc8181;">⚠️ ซ้ำซ้อน: <strong style="color:#c53030">${cm}</strong></span>`;
+  // Banner
+  const banner=document.getElementById('conflictBanner');
+  if(conflicts.length){
+    banner.classList.add('show');
+    banner.innerHTML=`<h3>⚠️ พบทนายที่ถูกนัด 2 สถานที่ในวันเดียวกัน (${conflicts.length} รายการ)</h3>`+
+      conflicts.map(c=>`<div class="conflict-item"><strong>${c.name}</strong> — <strong>${c.date}</strong><br>${c.locs.map(l=>`<span class="badge badge-${l}">${locLabel[l]}</span>`).join(' ')}</div>`).join('');
+  } else banner.classList.remove('show');
+
+  if(activeTab==='calendar') renderCal(data);
+  else if(activeTab==='bylawyer') renderByLawyer(data);
+  else renderConf();
 }
 
-function renderCalendar(data) {
-  const el = document.getElementById('calendarView');
-  if(data.length===0){el.innerHTML='<div class="no-results">ไม่พบข้อมูล</div>';return;}
-  // group by month then date
-  const byMonth = {};
-  data.forEach(r => {
-    const mo = getMonth(r.date);
-    if(!byMonth[mo]) byMonth[mo] = {};
-    if(!byMonth[mo][r.date]) byMonth[mo][r.date] = [];
-    byMonth[mo][r.date].push(r);
-  });
-  let html = '';
-  for(const mo of months) {
-    if(!byMonth[mo]) continue;
-    html += `<div class="month-section"><div class="month-title">📅 เดือน${mo} พ.ศ.2569</div>`;
-    html += `<table><thead><tr><th>วันที่</th><th>ทนายความ</th><th>สถานที่</th><th>เบอร์โทร</th></tr></thead><tbody>`;
-    const sortedDates = Object.keys(byMonth[mo]).sort(dateSort);
-    for(const date of sortedDates) {
-      const entries = byMonth[mo][date];
-      const hasConf = entries.some(e=>isConflict(e));
-      entries.forEach((e,i) => {
-        const conf = isConflict(e);
-        html += `<tr class="${conf?'conflict-row':''}">`;
-        if(i===0) html += `<td rowspan="${entries.length}" style="font-weight:600;white-space:nowrap;">${date.replace(' 2569','')}</td>`;
-        html += `<td>${conf?'⚠️ ':''}<span class="badge badge-${e.loc}" style="margin:0">${e.name}</span></td>`;
-        html += `<td><span class="badge badge-${e.loc}">${locLabel[e.loc]}</span></td>`;
-        html += `<td style="white-space:nowrap;">${e.phone}</td></tr>`;
+function renderCal(data){
+  const el=document.getElementById('calendarView');
+  if(!data.length){el.innerHTML='<div class="no-results">ไม่พบข้อมูล</div>';return;}
+  const byM={};
+  data.forEach(r=>{const mo=getMonth(r.date);if(!byM[mo])byM[mo]={};if(!byM[mo][r.date])byM[mo][r.date]=[];byM[mo][r.date].push(r);});
+  let h='';
+  for(const mo of months){
+    if(!byM[mo])continue;
+    h+=`<div class="month-title">📅 เดือน${mo} 2569</div>`;
+    const ds=Object.keys(byM[mo]).sort(dSort);
+    for(const d of ds){
+      const entries=byM[mo][d];
+      const hasConf=entries.some(e=>isCon(e));
+      const locCount=new Set(entries.map(e=>e.loc)).size;
+      h+=`<div style="background:white;border-radius:10px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,0.08);overflow:hidden;${hasConf?'border:2px solid #fc8181;':'border:1px solid #e2e8f0;'}">`;
+      h+=`<div style="background:${hasConf?'#fff5f5':'#ebf8ff'};padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid ${hasConf?'#fed7d7':'#bee3f8'};">`;
+      h+=`<div style="font-weight:800;font-size:0.95rem;color:${hasConf?'#c53030':'#2b6cb0'};">${hasConf?'⚠️ ':''}📅 ${d.replace(' 2569','')}</div>`;
+      h+=`<div style="font-size:0.75rem;color:#718096;">${entries.length} คน · ${locCount} สถานที่</div>`;
+      h+='</div>';
+      entries.forEach((e,i)=>{
+        const cf=isCon(e);
+        const isLast=i===entries.length-1;
+        h+=`<div style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;${!isLast?'border-bottom:1px solid #f0f4f8;':''}${cf?'background:#fff9f9;':''}">`;
+        h+=`<div style="flex:1;min-width:0;">`;
+        h+=`<div style="font-weight:600;font-size:0.85rem;"><span class="badge badge-${e.loc}">${locLabel[e.loc]}</span>${cf?' <span style="background:#fc8181;color:white;font-size:0.7rem;padding:1px 5px;border-radius:6px;">ซ้ำ!</span>':''}</div>`;
+        h+=`<div style="font-size:0.88rem;margin-top:3px;color:#2d3748;">${e.name}</div>`;
+        h+=`</div>`;
+        h+=`<div style="white-space:nowrap;font-size:0.82rem;"><a href="tel:${e.phone}" style="color:#3182ce;text-decoration:none;">📞${e.phone}</a></div>`;
+        h+='</div>';
       });
+      h+='</div>';
     }
-    html += `</tbody></table></div>`;
   }
-  el.innerHTML = html;
+  el.innerHTML=h;
 }
 
-function renderByLawyer(data) {
-  const el = document.getElementById('bylawyerView');
-  if(data.length===0){el.innerHTML='<div class="no-results">ไม่พบข้อมูล</div>';return;}
-  const byName = {};
-  data.forEach(r => {
-    const n = r.name;
-    if(!byName[n]) byName[n] = [];
-    byName[n].push(r);
-  });
-  const sortedNames = Object.keys(byName).sort();
-  let html = `<table><thead><tr><th>ทนายความ</th><th>วันที่ปฏิบัติงาน</th><th>เบอร์โทร</th></tr></thead><tbody>`;
-  for(const name of sortedNames) {
-    const entries = byName[name].sort((a,b)=>dateSort(a.date,b.date));
-    const hasConf = entries.some(e=>isConflict(e));
-    html += `<tr ${hasConf?'class="conflict-row"':''}>`;
-    html += `<td style="font-weight:600;vertical-align:top;">${hasConf?'⚠️ ':''}${name}</td>`;
-    html += `<td>${entries.map(e=>`<span class="badge badge-${e.loc} ${isConflict(e)?'badge-conflict':''}">${e.date.replace(' 2569','')} – ${locLabel[e.loc]}</span>`).join(' ')}</td>`;
-    html += `<td style="white-space:nowrap;">${entries[0].phone}</td>`;
-    html += `</tr>`;
+function renderByLawyer(data){
+  const el=document.getElementById('bylawyerView');
+  if(!data.length){el.innerHTML='<div class="no-results">ไม่พบข้อมูล</div>';return;}
+  const byN={};
+  data.forEach(r=>{if(!byN[r.name])byN[r.name]=[];byN[r.name].push(r);});
+  const names=Object.keys(byN).sort();
+  let h='';
+  for(const name of names){
+    const ents=byN[name].sort((a,b)=>dSort(a.date,b.date));
+    const hasCf=ents.some(e=>isCon(e));
+    h+=`<div class="lawyer-card">`;
+    h+=`<div class="lawyer-name">${hasCf?'⚠️ ':''}<strong>${name}</strong> <span style="font-weight:normal;font-size:0.8rem;color:#718096"><a href="tel:${ents[0].phone}" style="color:#3182ce">📞 ${ents[0].phone}</a></span></div>`;
+    h+=`<div class="lawyer-duties">`;
+    ents.forEach(e=>{
+      const cf=isCon(e);
+      h+=`<span class="duty-tag loc-${e.loc}${cf?' conflict-tag-duty':''}">${e.date.replace(' 2569','')} ${locLabel[e.loc]}</span>`;
+    });
+    h+='</div></div>';
   }
-  html += `</tbody></table>`;
-  el.innerHTML = html;
+  el.innerHTML=h;
 }
 
-function renderConflictsTab() {
-  const el = document.getElementById('conflictsView');
-  const month = document.getElementById('monthFilter').value;
-  const search = document.getElementById('searchInput').value.trim().toLowerCase();
-  let filtered = conflicts.filter(c => {
-    if(month!=='all' && !c.date.includes(month)) return false;
-    if(search && !c.name.toLowerCase().includes(search)) return false;
+function renderConf(){
+  const el=document.getElementById('conflictsView');
+  const filtered=conflicts.filter(c=>{
+    if(fMonth!=='all'&&!c.date.includes(fMonth))return false;
+    if(fSearch&&!c.name.toLowerCase().includes(fSearch))return false;
     return true;
   });
-  if(filtered.length===0){
-    el.innerHTML='<div class="no-results" style="color:#38a169;">✅ ไม่พบการนัดหมายซ้ำซ้อน ในเงื่อนไขที่เลือก</div>';
-    return;
-  }
-  let html = `<div style="font-weight:600;color:#c53030;margin-bottom:10px;font-size:1rem;">⚠️ พบ ${filtered.length} รายการที่ทนายถูกนัดหมาย 2 สถานที่ในวันเดียวกัน</div>`;
-  html += `<table><thead><tr><th>ทนายความ</th><th>วันที่</th><th>สถานที่ที่ซ้ำ</th><th>เบอร์โทร</th></tr></thead><tbody>`;
-  filtered.forEach(c => {
-    html += `<tr class="conflict-row">`;
-    html += `<td style="font-weight:600;">⚠️ ${c.name}</td>`;
-    html += `<td style="font-weight:600;">${c.date.replace(' 2569','')}</td>`;
-    html += `<td>${c.locs.map(l=>`<span class="badge badge-${l}">${locLabel[l]}</span>`).join(' ')}</td>`;
-    html += `<td>${c.entries[0].phone}</td>`;
-    html += `</tr>`;
+  if(!filtered.length){el.innerHTML='<div class="no-results" style="color:#38a169">✅ ไม่พบการนัดซ้ำซ้อน</div>';return;}
+  let h=`<div style="color:#c53030;font-weight:700;margin-bottom:10px">⚠️ พบ ${filtered.length} รายการที่ซ้ำซ้อน</div>`;
+  filtered.forEach(c=>{
+    h+=`<div class="conf-card">`;
+    h+=`<div class="conf-name">⚠️ ${c.name}</div>`;
+    h+=`<div class="conf-date">📅 ${c.date}</div>`;
+    h+=`<div>${c.locs.map(l=>`<span class="badge badge-${l}">${locLabel[l]}</span>`).join(' ')}</div>`;
+    h+='</div>';
   });
-  html += `</tbody></table>`;
-  el.innerHTML = html;
+  el.innerHTML=h;
 }
 
 // Init
-document.getElementById('monthFilter').addEventListener('change', ()=>{showConflictsOnlyFlag=false;renderAll();});
-document.getElementById('locationFilter').addEventListener('change', ()=>{showConflictsOnlyFlag=false;renderAll();});
 renderAll();
 </script>
 </body>
