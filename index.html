@@ -115,6 +115,22 @@ header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
 .conf-name{font-weight:700;color:#c53030;font-size:0.9rem;margin-bottom:4px}
 .conf-date{font-size:0.82rem;color:#4a5568;margin-bottom:6px}
 
+
+/* SWAP FORM */
+.swap-form{background:white;border-radius:10px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.swap-form h3{font-size:0.95rem;font-weight:700;color:#2b6cb0;margin-bottom:12px}
+.form-row{margin-bottom:10px}
+.form-label{font-size:0.8rem;font-weight:700;color:#4a5568;margin-bottom:4px;display:block}
+.form-select,.form-input{width:100%;padding:9px 12px;border:2px solid #cbd5e0;border-radius:8px;font-size:0.88rem;font-family:inherit;-webkit-appearance:none;background:white}
+.form-select:focus,.form-input:focus{outline:none;border-color:#4299e1}
+.swap-submit{width:100%;padding:10px;background:#2b6cb0;color:white;border:none;border-radius:8px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px}
+.swap-submit:active{background:#1a365d}
+.swap-card{background:white;border-radius:10px;margin-bottom:8px;padding:11px 12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-left:4px solid #4299e1}
+.swap-card .swap-who{font-size:0.9rem;font-weight:700;margin-bottom:4px;color:#2d3748}
+.swap-card .swap-detail{font-size:0.82rem;color:#718096;line-height:1.6}
+.swap-card .swap-del{float:right;background:#fc8181;color:white;border:none;border-radius:6px;padding:2px 8px;font-size:0.75rem;cursor:pointer;font-family:inherit}
+.swap-empty{text-align:center;color:#a0aec0;padding:30px;font-size:0.9rem}
+
 @media(min-width:600px){
   .main{padding:14px 20px}
   .search-section{padding:14px 20px}
@@ -178,6 +194,7 @@ header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
   <button class="tab active" id="tab-calendar" onclick="switchTab('calendar',this)">📅 ตามวัน</button>
   <button class="tab" id="tab-bylawyer" onclick="switchTab('bylawyer',this)">👤 ตามทนาย</button>
   <button class="tab" id="tab-conflicts" onclick="switchTab('conflicts',this)">⚠️ ซ้ำซ้อน</button>
+  <button class="tab" id="tab-swap" onclick="switchTab('swap',this)">🔄 สลับเวร</button>
 </div>
 
 <div id="statsBar" class="stats-bar"></div>
@@ -187,6 +204,7 @@ header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
   <div id="calendarView" class="view-panel active"></div>
   <div id="bylawyerView" class="view-panel"></div>
   <div id="conflictsView" class="view-panel"></div>
+  <div id="swapView" class="view-panel"></div>
 </div>
 
 <script>
@@ -715,7 +733,8 @@ function switchTab(tab,btn){
   if(btn)btn.classList.add('active');
   document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
   document.getElementById(tab+'View').classList.add('active');
-  renderAll();
+  if(tab==='swap') renderSwap();
+  else renderAll();
 }
 function switchTabDirect(tab){
   activeTab=tab;
@@ -834,6 +853,109 @@ function renderConf(){
     h+='</div>';
   });
   el.innerHTML=h;
+}
+
+
+// ===== SWAP SYSTEM =====
+let swapLog = JSON.parse(localStorage.getItem('swapLog')||'[]');
+
+function saveSwap(){localStorage.setItem('swapLog',JSON.stringify(swapLog));}
+
+function getAllNames(){
+  return [...new Set(rawData.map(r=>r.name))].sort();
+}
+
+function renderSwap(){
+  const el=document.getElementById('swapView');
+  const names=getAllNames();
+  const nameOpts=names.map(n=>`<option value="${n}">${n}</option>`).join('');
+  const locOpts=Object.entries({all:'-- ทุกสถานที่ --',court:'ศาลจังหวัด',samutprakarn:'สภ.พระสมุทรเจดีย์',bankhlongsuon:'สภ.บ้านคลองสวน',phrapradaeng:'สภ.พระประแดง',samrongtai:'สภ.สำโรงใต้'}).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  const monthOpts=['มิถุนายน','กรกฎาคม','สิงหาคม'].map(m=>`<option value="${m}">${m} 2569</option>`).join('');
+
+  let logHtml='';
+  if(swapLog.length===0){
+    logHtml='<div class="swap-empty">ยังไม่มีการบันทึกสลับเวร</div>';
+  } else {
+    logHtml=[...swapLog].reverse().map((s,ri)=>{
+      const i=swapLog.length-1-ri;
+      return `<div class="swap-card">
+        <button class="swap-del" onclick="delSwap(${i})">ลบ</button>
+        <div class="swap-who">🔄 ${s.from} ↔ ${s.to}</div>
+        <div class="swap-detail">
+          📅 ${s.date} &nbsp;|&nbsp; 📍 ${locLabel[s.loc]||s.loc}<br>
+          📝 ${s.note||'-'}<br>
+          <span style="font-size:0.75rem;color:#b0bec5">บันทึกเมื่อ ${s.savedAt}</span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  el.innerHTML=`
+    <div class="swap-form">
+      <h3>🔄 บันทึกการสลับเวร</h3>
+      <div class="form-row">
+        <label class="form-label">👤 ทนายคนที่ 1 (ผู้สลับออก)</label>
+        <select class="form-select" id="swapFrom"><option value="">-- เลือกทนาย --</option>${nameOpts}</select>
+      </div>
+      <div class="form-row">
+        <label class="form-label">👤 ทนายคนที่ 2 (ผู้สลับเข้า)</label>
+        <select class="form-select" id="swapTo"><option value="">-- เลือกทนาย --</option>${nameOpts}</select>
+      </div>
+      <div class="form-row">
+        <label class="form-label">📍 สถานที่</label>
+        <select class="form-select" id="swapLoc">${locOpts}</select>
+      </div>
+      <div class="form-row">
+        <label class="form-label">📅 เดือน</label>
+        <select class="form-select" id="swapMonth">${monthOpts}</select>
+      </div>
+      <div class="form-row">
+        <label class="form-label">🔢 วันที่</label>
+        <input class="form-input" type="number" id="swapDay" min="1" max="31" placeholder="เช่น 15">
+      </div>
+      <div class="form-row">
+        <label class="form-label">📝 หมายเหตุ (ถ้ามี)</label>
+        <input class="form-input" type="text" id="swapNote" placeholder="เช่น ติดธุระ, ป่วย">
+      </div>
+      <button class="swap-submit" onclick="addSwap()">✅ บันทึกการสลับเวร</button>
+    </div>
+
+    <div style="font-weight:700;font-size:0.9rem;color:#2b6cb0;margin-bottom:8px;">
+      📋 ประวัติการสลับเวร (${swapLog.length} รายการ)
+    </div>
+    ${logHtml}
+  `;
+}
+
+function addSwap(){
+  const from=document.getElementById('swapFrom').value;
+  const to=document.getElementById('swapTo').value;
+  const loc=document.getElementById('swapLoc').value;
+  const month=document.getElementById('swapMonth').value;
+  const day=document.getElementById('swapDay').value;
+  const note=document.getElementById('swapNote').value.trim();
+
+  if(!from){alert('กรุณาเลือกทนายคนที่ 1');return;}
+  if(!to){alert('กรุณาเลือกทนายคนที่ 2');return;}
+  if(from===to){alert('ทนายทั้งสองคนต้องไม่ใช่คนเดียวกัน');return;}
+  if(!day){alert('กรุณาระบุวันที่');return;}
+
+  const dateStr=`${day} ${month} 2569`;
+  const now=new Date();
+  const savedAt=`${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()+543} ${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} น.`;
+
+  swapLog.push({from,to,loc,date:dateStr,note,savedAt});
+  saveSwap();
+  renderSwap();
+  // scroll to log
+  document.getElementById('swapView').scrollTop=0;
+}
+
+function delSwap(i){
+  if(!confirm('ลบรายการนี้?'))return;
+  swapLog.splice(i,1);
+  saveSwap();
+  renderSwap();
 }
 
 // Init
