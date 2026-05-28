@@ -4,14 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<!-- บังคับเปิดใน Chrome/Browser ภายนอก เมื่อเปิดจากไลน์ -->
+
 <meta name="x-apple-disable-message-reformatting">
 <title>ตารางเวรทนายความอาสา</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:rgba(0,0,0,0.1)}พล
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:rgba(0,0,0,0.1)}
 body{font-family:'Sarabun','Tahoma',sans-serif;background:#f0f4f8;color:#2d3748;font-size:15px;min-height:100vh}
 
-/* OPEN IN BROWSER BANNER */
 .open-browser-bar{background:#1a365d;color:white;text-align:center;padding:10px 16px;font-size:0.82rem;display:flex;align-items:center;justify-content:center;gap:8px;position:sticky;top:0;z-index:999}
 .open-browser-bar a{color:#90cdf4;font-weight:700;text-decoration:underline}
 .open-btn{background:#3182ce;color:white;border:none;padding:6px 14px;border-radius:20px;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
@@ -20,7 +19,6 @@ header{background:linear-gradient(135deg,#1a365d,#2b6cb0);color:white;padding:14
 header h1{font-size:1.1rem;font-weight:bold;line-height:1.4}
 header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
 
-/* LEGEND */
 .legend{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#f7fafc;border-bottom:1px solid #e2e8f0}
 .leg{display:flex;align-items:center;gap:4px;font-size:0.75rem;font-weight:600}
 .dot{width:12px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,0.15);flex-shrink:0}
@@ -30,7 +28,6 @@ header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
 .dot-phrapradaeng{background:#c6f6d5;border-color:#38a169}
 .dot-samrongtai{background:#bee3f8;border-color:#3182ce}
 
-/* SEARCH BOX */
 .search-section{background:white;padding:12px;border-bottom:2px solid #e2e8f0;box-shadow:0 2px 4px rgba(0,0,0,0.05)}
 .search-wrap{position:relative;margin-bottom:10px}
 .search-wrap input{width:100%;padding:12px 16px 12px 42px;border:2px solid #cbd5e0;border-radius:10px;font-size:1rem;font-family:inherit;-webkit-appearance:none;appearance:none}
@@ -38,7 +35,6 @@ header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
 .search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:1.1rem;pointer-events:none}
 .clear-search{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:#e2e8f0;border:none;border-radius:50%;width:22px;height:22px;font-size:0.75rem;cursor:pointer;display:none;align-items:center;justify-content:center;font-family:inherit}
 
-/* FILTER BUTTONS */
 .filter-label{font-size:0.78rem;font-weight:700;color:#4a5568;margin-bottom:5px}
 .btn-group{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
 .fbtn{padding:7px 12px;border:2px solid #cbd5e0;border-radius:20px;background:white;font-size:0.8rem;font-weight:600;cursor:pointer;font-family:inherit;color:#4a5568;transition:all 0.15s;-webkit-appearance:none}
@@ -51,28 +47,23 @@ header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
 .fbtn.loc-samrongtai.active{background:#bee3f8;border-color:#3182ce;color:#1a365d}
 .fbtn.conflict-btn.active{background:#fff5f5;border-color:#fc8181;color:#c53030}
 
-/* TABS */
 .tab-bar{display:flex;background:white;border-bottom:2px solid #e2e8f0;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tab{flex:1;min-width:90px;padding:11px 6px;border:none;background:none;cursor:pointer;font-size:0.78rem;font-weight:700;color:#718096;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:inherit;white-space:nowrap;text-align:center}
 .tab.active{color:#2b6cb0;border-bottom-color:#3182ce}
 
-/* STATS */
 .stats-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#ebf8ff;border-bottom:1px solid #bee3f8;font-size:0.8rem}
 .stat{background:white;border-radius:6px;padding:4px 10px;border:1px solid #90cdf4}
 .stat strong{color:#2b6cb0}
 
-/* CONFLICT BANNER */
 .conflict-banner{display:none;background:#fff5f5;border:2px solid #fc8181;border-radius:8px;margin:10px 12px;padding:10px 12px}
 .conflict-banner.show{display:block}
 .conflict-banner h3{color:#c53030;font-size:0.9rem;margin-bottom:7px}
 .conflict-item{background:white;border-left:4px solid #fc8181;padding:7px 10px;margin:4px 0;border-radius:4px;font-size:0.82rem;line-height:1.7}
 
-/* MAIN CONTENT */
 .main{padding:10px 12px}
 .month-title{font-size:1rem;font-weight:bold;color:#2b6cb0;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid #bee3f8;margin-top:16px}
 .month-title:first-child{margin-top:0}
 
-/* CARDS (mobile-friendly) */
 .card{background:white;border-radius:10px;margin-bottom:6px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-left:4px solid #e2e8f0}
 .card.conflict-card{border-left-color:#fc8181;background:#fff9f9}
 .card.loc-court{border-left-color:#d69e2e}
@@ -94,7 +85,6 @@ header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
 .card-phone a{color:#3182ce;text-decoration:none}
 .conflict-tag{font-size:0.72rem;background:#fc8181;color:white;padding:1px 6px;border-radius:8px;font-weight:700}
 
-/* BY LAWYER VIEW */
 .lawyer-card{background:white;border-radius:10px;margin-bottom:8px;padding:11px 12px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
 .lawyer-name{font-weight:700;font-size:0.92rem;margin-bottom:7px;color:#2d3748}
 .lawyer-duties{display:flex;flex-wrap:wrap;gap:4px}
@@ -110,13 +100,10 @@ header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
 .view-panel{display:none}
 .view-panel.active{display:block}
 
-/* CONFLICT VIEW */
 .conf-card{background:white;border-radius:10px;margin-bottom:8px;padding:11px 12px;border-left:4px solid #fc8181;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
 .conf-name{font-weight:700;color:#c53030;font-size:0.9rem;margin-bottom:4px}
 .conf-date{font-size:0.82rem;color:#4a5568;margin-bottom:6px}
 
-
-/* SWAP FORM */
 .swap-form{background:white;border-radius:10px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
 .swap-form h3{font-size:0.95rem;font-weight:700;color:#2b6cb0;margin-bottom:12px}
 .form-row{margin-bottom:10px}
@@ -131,6 +118,40 @@ header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
 .swap-card .swap-del{float:right;background:#fc8181;color:white;border:none;border-radius:6px;padding:2px 8px;font-size:0.75rem;cursor:pointer;font-family:inherit}
 .swap-empty{text-align:center;color:#a0aec0;padding:30px;font-size:0.9rem}
 
+
+/* BOOKING SYSTEM */
+.bk-form{background:white;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.bk-form h3{font-size:1rem;font-weight:800;color:#2b6cb0;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #ebf8ff}
+.bk-row{margin-bottom:12px}
+.bk-label{font-size:0.8rem;font-weight:700;color:#4a5568;margin-bottom:5px;display:block}
+.bk-input{width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;font-family:inherit;-webkit-appearance:none;background:white;color:#2d3748}
+.bk-input:focus{outline:none;border-color:#4299e1;box-shadow:0 0 0 3px rgba(66,153,225,0.15)}
+.bk-days{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.bk-day{padding:6px 10px;border:2px solid #e2e8f0;border-radius:8px;background:white;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:inherit;color:#4a5568;-webkit-appearance:none;min-width:40px;text-align:center}
+.bk-day.selected{background:#3182ce;border-color:#2b6cb0;color:white}
+.bk-day:active{transform:scale(0.93)}
+.bk-locs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.bk-loc{padding:7px 12px;border:2px solid #e2e8f0;border-radius:20px;background:white;font-size:0.8rem;font-weight:600;cursor:pointer;font-family:inherit;color:#4a5568;-webkit-appearance:none}
+.bk-loc.sel-court{background:#fefcbf;border-color:#d69e2e;color:#744210}
+.bk-loc.sel-samutprakarn{background:#fed7d7;border-color:#e53e3e;color:#742a2a}
+.bk-loc.sel-bankhlongsuon{background:#feebc8;border-color:#dd6b20;color:#744210}
+.bk-loc.sel-phrapradaeng{background:#c6f6d5;border-color:#38a169;color:#22543d}
+.bk-loc.sel-samrongtai{background:#bee3f8;border-color:#3182ce;color:#1a365d}
+.bk-submit{width:100%;padding:12px;background:linear-gradient(135deg,#2b6cb0,#3182ce);color:white;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:6px;letter-spacing:0.3px}
+.bk-submit:active{opacity:0.85}
+.bk-entry{background:white;border-radius:10px;margin-bottom:8px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,0.08);border-left:4px solid #4299e1;position:relative}
+.bk-entry-name{font-weight:700;font-size:0.92rem;color:#1a365d;margin-bottom:5px}
+.bk-entry-info{font-size:0.82rem;color:#4a5568;line-height:1.7}
+.bk-del{position:absolute;top:10px;right:10px;background:#fed7d7;color:#c53030;border:none;border-radius:6px;padding:3px 9px;font-size:0.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.bk-section-title{font-weight:700;font-size:0.9rem;color:#2b6cb0;margin:14px 0 8px;display:flex;align-items:center;gap:6px}
+.bk-summary-card{background:white;border-radius:10px;padding:12px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.bk-summary-title{font-weight:700;font-size:0.88rem;margin-bottom:6px;color:#2d3748}
+.bk-chip{display:inline-block;padding:2px 8px;border-radius:8px;font-size:0.75rem;font-weight:600;margin:2px;border:1px solid rgba(0,0,0,0.08)}
+.bk-empty{text-align:center;color:#a0aec0;padding:24px;font-size:0.9rem}
+.bk-month-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.bk-mbtn{padding:7px 14px;border:2px solid #e2e8f0;border-radius:20px;background:white;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:inherit;color:#4a5568}
+.bk-mbtn.active{background:#ebf8ff;border-color:#3182ce;color:#2b6cb0}
+
 @media(min-width:600px){
   .main{padding:14px 20px}
   .search-section{padding:14px 20px}
@@ -141,7 +162,6 @@ header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
 </head>
 <body>
 
-<!-- แถบแจ้งเตือนให้เปิดใน browser (สำหรับผู้ใช้ LINE) -->
 <div class="open-browser-bar" id="lineBanner">
   📱 หากปุ่มใช้งานไม่ได้ กรุณา <button class="open-btn" onclick="openInBrowser()">เปิดใน Browser</button>
 </div>
@@ -208,16 +228,16 @@ header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
 </div>
 
 <script>
-// ===== DATA =====
+
 const rawData = [
 // ---- ศาลจังหวัด มิถุนายน ----
 {name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"2 มิถุนายน 2569",loc:"court",phone:"065-513-8570"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"4 มิถุนายน 2569",loc:"court",phone:"085-803-3978"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"5 มิถุนายน 2569",loc:"court",phone:"081-547-6861"},
+{name:"นาย ประสพ ชุมศรี",date:"4 มิถุนายน 2569",loc:"court",phone:"081-919-0430"},
+{name:"นาย ไพโรจน์ พุ่มเดช",date:"5 มิถุนายน 2569",loc:"court",phone:"081-5476-861"},
 {name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"8 มิถุนายน 2569",loc:"court",phone:"061-609-4884"},
 {name:"นาย บพิธ ประโยชน์คุณากร",date:"9 มิถุนายน 2569",loc:"court",phone:"089-817-3231"},
 {name:"ว่าที่ร้อยตรี วีรวัชร์ รักษ์นิธิวงศ์",date:"10 มิถุนายน 2569",loc:"court",phone:"080-276-7555"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"11 มิถุนายน 2569",loc:"court",phone:"086-505-0846"},
+{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"11 มิถุนายน 2569",loc:"court",phone:"086-5050-846"},
 {name:"นาย โชคชัย คชเสนี",date:"12 มิถุนายน 2569",loc:"court",phone:"066-036-8888"},
 {name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"15 มิถุนายน 2569",loc:"court",phone:"089-501-0165"},
 {name:"พ.ต.อ. วิชัย ยุติธรรม",date:"16 มิถุนายน 2569",loc:"court",phone:"081-853-8587"},
@@ -229,26 +249,26 @@ const rawData = [
 {name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"24 มิถุนายน 2569",loc:"court",phone:"085-803-3978"},
 {name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"25 มิถุนายน 2569",loc:"court",phone:"098-165-6465"},
 {name:"นาย เรืองกิตติ์ คงสบาย",date:"26 มิถุนายน 2569",loc:"court",phone:"085-152-1253"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"29 มิถุนายน 2569",loc:"court",phone:"098-957-0795"},
+{name:"นายปรัชญา สมบูรณ์",date:"29 มิถุนายน 2569",loc:"court",phone:"098-9570-795"},
 {name:"นาย พุฒิ สมบูรณ์",date:"30 มิถุนายน 2569",loc:"court",phone:"081-665-7687"},
 // ---- ศาลจังหวัด กรกฎาคม ----
 {name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"1 กรกฎาคม 2569",loc:"court",phone:"085-803-3978"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"2 กรกฎาคม 2569",loc:"court",phone:"080-6105-687"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"2 กรกฎาคม 2569",loc:"court",phone:"080-6105-687"},
 {name:"นาย ประสพ ชุมศรี",date:"3 กรกฎาคม 2569",loc:"court",phone:"081-919-0430"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"6 กรกฎาคม 2569",loc:"court",phone:"089-9259-969"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"6 กรกฎาคม 2569",loc:"court",phone:"089-9259-969"},
 {name:"นาย ไพโรจน์ พุ่มเดช",date:"7 กรกฎาคม 2569",loc:"court",phone:"081-5476-861"},
-{name:"นาย ประสพ ชุมศรี",date:"8 กรกฎาคม 2569",loc:"court",phone:"081-919-0430"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"9 กรกฎาคม 2569",loc:"court",phone:"089-303-4044"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"10 กรกฎาคม 2569",loc:"court",phone:"086-5050-846"},
+{name:"นาย โชคชัย คชเสนี",date:"8 กรกฎาคม 2569",loc:"court",phone:"066-036-8888"},
+{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"9 กรกฎาคม 2569",loc:"court",phone:"065-513-8570"},
+{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"10 กรกฎาคม 2569",loc:"court",phone:"086-5050-846"},
 {name:"นาย สำเริง น้อยวานิช",date:"13 กรกฎาคม 2569",loc:"court",phone:"081-558-1198"},
 {name:"นาย สุวัฒน์ ชุมพร",date:"14 กรกฎาคม 2569",loc:"court",phone:"093-365-4718"},
-{name:"นาย สาคร มนต์นำโชค",date:"15 กรกฎาคม 2569",loc:"court",phone:"099-617-7391"},
-{name:"ว่าที่ร้อยตรี วีรวัชร์ รักษ์นิธิวงศ์",date:"16 กรกฎาคม 2569",loc:"court",phone:"080-276-7555"},
+{name:"นาย สุริยะ คชเสนี",date:"15 กรกฎาคม 2569",loc:"court",phone:"099-216-6888"},
+{name:"นาย ประสพ ชุมศรี",date:"16 กรกฎาคม 2569",loc:"court",phone:"081-919-0430"},
 {name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"17 กรกฎาคม 2569",loc:"court",phone:"065-513-8570"},
-{name:"นาย ประสพ ชุมศรี",date:"20 กรกฎาคม 2569",loc:"court",phone:"081-919-0430"},
+{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"20 กรกฎาคม 2569",loc:"court",phone:"085-803-3978"},
 {name:"นาย อุดม ทรัพย์สิทธิกุล",date:"21 กรกฎาคม 2569",loc:"court",phone:"081-646-8411"},
 {name:"นาย บพิธ ประโยชน์คุณากร",date:"22 กรกฎาคม 2569",loc:"court",phone:"089-817-3231"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"23 กรกฎาคม 2569",loc:"court",phone:"098-9570-795"},
+{name:"นายปรัชญา สมบูรณ์",date:"23 กรกฎาคม 2569",loc:"court",phone:"098-9570-795"},
 {name:"นาย โชคชัย คชเสนี",date:"24 กรกฎาคม 2569",loc:"court",phone:"066-036-8888"},
 {name:"นาย อุดม ทรัพย์สิทธิกุล",date:"27 กรกฎาคม 2569",loc:"court",phone:"081-646-8411"},
 {name:"นาย ถิราวุธ เพชรชนะ",date:"31 กรกฎาคม 2569",loc:"court",phone:"081-682-3687"},
@@ -262,24 +282,119 @@ const rawData = [
 {name:"นาย อุดม ทรัพย์สิทธิกุล",date:"11 สิงหาคม 2569",loc:"court",phone:"081-646-8411"},
 {name:"นาย โชตินันต์ แช่มอุษา",date:"13 สิงหาคม 2569",loc:"court",phone:"080-232-9703"},
 {name:"นาย โชคชัย คชเสนี",date:"14 สิงหาคม 2569",loc:"court",phone:"066-036-8888"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"17 สิงหาคม 2569",loc:"court",phone:"081-646-8411"},
+{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"17 สิงหาคม 2569",loc:"court",phone:"081-853-8587"},
 {name:"นาย อุดม ทรัพย์สิทธิกุล",date:"18 สิงหาคม 2569",loc:"court",phone:"081-646-8411"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"19 สิงหาคม 2569",loc:"court",phone:"081-646-8411"},
-{name:"นาย ประสพ ชุมศรี",date:"20 สิงหาคม 2569",loc:"court",phone:"081-919-0430"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"21 สิงหาคม 2569",loc:"court",phone:"089-9259-969"},
+{name:"นาย สุริยะ คชเสนี",date:"19 สิงหาคม 2569",loc:"court",phone:"099-216-6888"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"20 สิงหาคม 2569",loc:"court",phone:"080-6105-687"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"21 สิงหาคม 2569",loc:"court",phone:"089-9259-969"},
 {name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"24 สิงหาคม 2569",loc:"court",phone:"085-803-3978"},
 {name:"นาย ถิราวุธ เพชรชนะ",date:"25 สิงหาคม 2569",loc:"court",phone:"081-682-3687"},
 {name:"ว่าที่ร้อยตรี วีรวัชร์ รักษ์นิธิวงศ์",date:"26 สิงหาคม 2569",loc:"court",phone:"080-276-7555"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"27 สิงหาคม 2569",loc:"court",phone:"081-646-8411"},
+{name:"นาย โรจ จิรัชญาเจริญ",date:"27 สิงหาคม 2569",loc:"court",phone:"063-939-7829"},
 {name:"นาย โชคชัย คชเสนี",date:"28 สิงหาคม 2569",loc:"court",phone:"066-036-8888"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"31 สิงหาคม 2569",loc:"court",phone:"080-6202-189"},
+{name:"นายเสรี ศรีสุนาครัว",date:"31 สิงหาคม 2569",loc:"court",phone:"080-6202-189"},
+// ---- สภ. พระสมุทรเจดีย์ มิถุนายน ----
+{name:"นาย จิตติพงศ์ สะตะ",date:"1 มิถุนายน 2569",loc:"samutprakarn",phone:"083-686-8175"},
+{name:"นาย ประสพ ชุมศรี",date:"2 มิถุนายน 2569",loc:"samutprakarn",phone:"081-919-0430"},
+{name:"นาย สุวัฒน์ ชุมพร",date:"3 มิถุนายน 2569",loc:"samutprakarn",phone:"093-365-4718"},
+{name:"นาย เรืองกิตติ์ คงสบาย",date:"4 มิถุนายน 2569",loc:"samutprakarn",phone:"085-152-1253"},
+{name:"นาย สุริยะ คชเสนี",date:"5 มิถุนายน 2569",loc:"samutprakarn",phone:"099-216-6888"},
+{name:"นาย สาคร มนต์นำโชค",date:"6 มิถุนายน 2569",loc:"samutprakarn",phone:"099-617-7391"},
+{name:"นาย ไพโรจน์ พุ่มเดช",date:"7 มิถุนายน 2569",loc:"samutprakarn",phone:"081-5476-861"},
+{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"8 มิถุนายน 2569",loc:"samutprakarn",phone:"086-5050-846"},
+{name:"นางสาว สุนันทา ลิ้มศริ",date:"9 มิถุนายน 2569",loc:"samutprakarn",phone:"086-043-1997"},
+{name:"นาย ถิราวุธ เพชรชนะ",date:"10 มิถุนายน 2569",loc:"samutprakarn",phone:"081-682-3687"},
+{name:"นาย สำเริง น้อยวานิช",date:"11 มิถุนายน 2569",loc:"samutprakarn",phone:"081-558-1198"},
+{name:"นาย โชตินันต์ แช่มอุษา",date:"12 มิถุนายน 2569",loc:"samutprakarn",phone:"080-232-9703"},
+{name:"นาย รุจิกร ไพรินทร์",date:"13 มิถุนายน 2569",loc:"samutprakarn",phone:"089-128-1517"},
+{name:"นายเสรี ศรีสุนาครัว",date:"14 มิถุนายน 2569",loc:"samutprakarn",phone:"080-6202-189"},
+{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"15 มิถุนายน 2569",loc:"samutprakarn",phone:"098-165-6465"},
+{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"16 มิถุนายน 2569",loc:"samutprakarn",phone:"061-609-4884"},
+{name:"นาง จำรัส พลายสุขแสง",date:"17 มิถุนายน 2569",loc:"samutprakarn",phone:"084-660-2012"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"18 มิถุนายน 2569",loc:"samutprakarn",phone:"080-6105-687"},
+{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"19 มิถุนายน 2569",loc:"samutprakarn",phone:"081-646-8411"},
+{name:"นางสาว สุนันทา ลิ้มศริ",date:"20 มิถุนายน 2569",loc:"samutprakarn",phone:"086-043-1997"},
+{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"21 มิถุนายน 2569",loc:"samutprakarn",phone:"089-501-0165"},
+{name:"นาย สมบูรณ์ ปราบใหญ่",date:"22 มิถุนายน 2569",loc:"samutprakarn",phone:"089-303-4044"},
+{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"23 มิถุนายน 2569",loc:"samutprakarn",phone:"065-513-8570"},
+{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"24 มิถุนายน 2569",loc:"samutprakarn",phone:"081-853-8587"},
+{name:"นาย โรจ จิรัชญาเจริญ",date:"25 มิถุนายน 2569",loc:"samutprakarn",phone:"063-939-7829"},
+{name:"นายปรัชญา สมบูรณ์",date:"26 มิถุนายน 2569",loc:"samutprakarn",phone:"098-9570-795"},
+{name:"นาย พุฒิ สมบูรณ์",date:"27 มิถุนายน 2569",loc:"samutprakarn",phone:"081-665-7687"},
+{name:"นาย บพิธ ประโยชน์คุณากร",date:"28 มิถุนายน 2569",loc:"samutprakarn",phone:"089-817-3231"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"29 มิถุนายน 2569",loc:"samutprakarn",phone:"089-9259-969"},
+{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"30 มิถุนายน 2569",loc:"samutprakarn",phone:"081-646-8411"},
+// ---- สภ. พระสมุทรเจดีย์ กรกฎาคม ----
+{name:"นาย รุจิกร ไพรินทร์",date:"1 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-128-1517"},
+{name:"นางสาว สุนันทา ลิ้มศริ",date:"2 กรกฎาคม 2569",loc:"samutprakarn",phone:"086-043-1997"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"3 กรกฎาคม 2569",loc:"samutprakarn",phone:"080-6105-687"},
+{name:"นาย ไพโรจน์ พุ่มเดช",date:"4 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-5476-861"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"5 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-9259-969"},
+{name:"นาย ประสพ ชุมศรี",date:"6 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-919-0430"},
+{name:"นาย สุวัฒน์ ชุมพร",date:"7 กรกฎาคม 2569",loc:"samutprakarn",phone:"093-365-4718"},
+{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"8 กรกฎาคม 2569",loc:"samutprakarn",phone:"086-5050-846"},
+{name:"นาย โชตินันต์ แช่มอุษา",date:"9 กรกฎาคม 2569",loc:"samutprakarn",phone:"080-232-9703"},
+{name:"นาย สุริยะ คชเสนี",date:"10 กรกฎาคม 2569",loc:"samutprakarn",phone:"099-216-6888"},
+{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"11 กรกฎาคม 2569",loc:"samutprakarn",phone:"061-609-4884"},
+{name:"นาง จำรัส พลายสุขแสง",date:"12 กรกฎาคม 2569",loc:"samutprakarn",phone:"084-660-2012"},
+{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"13 กรกฎาคม 2569",loc:"samutprakarn",phone:"098-165-6465"},
+{name:"นายเสรี ศรีสุนาครัว",date:"14 กรกฎาคม 2569",loc:"samutprakarn",phone:"080-6202-189"},
+{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"15 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-501-0165"},
+{name:"นาย ถิราวุธ เพชรชนะ",date:"16 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-682-3687"},
+{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"17 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-646-8411"},
+{name:"นายปรัชญา สมบูรณ์",date:"18 กรกฎาคม 2569",loc:"samutprakarn",phone:"098-9570-795"},
+{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"19 กรกฎาคม 2569",loc:"samutprakarn",phone:"065-513-8570"},
+{name:"นาย สมบูรณ์ ปราบใหญ่",date:"20 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-303-4044"},
+{name:"นาย สำเริง น้อยวานิช",date:"21 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-558-1198"},
+{name:"นาย ประสพ ชุมศรี",date:"22 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-919-0430"},
+{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"23 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-853-8587"},
+{name:"นาย จิตติพงศ์ สะตะ",date:"24 กรกฎาคม 2569",loc:"samutprakarn",phone:"083-686-8175"},
+{name:"นาย โรจ จิรัชญาเจริญ",date:"25 กรกฎาคม 2569",loc:"samutprakarn",phone:"063-939-7829"},
+{name:"นาย บพิธ ประโยชน์คุณากร",date:"26 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-817-3231"},
+{name:"นาย พุฒิ สมบูรณ์",date:"27 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-665-7687"},
+{name:"นายปรัชญา สมบูรณ์",date:"28 กรกฎาคม 2569",loc:"samutprakarn",phone:"098-9570-795"},
+{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"29 กรกฎาคม 2569",loc:"samutprakarn",phone:"085-803-3978"},
+{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"30 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-646-8411"},
+{name:"นาย เรืองกิตติ์ คงสบาย",date:"31 กรกฎาคม 2569",loc:"samutprakarn",phone:"085-152-1253"},
+// ---- สภ. พระสมุทรเจดีย์ สิงหาคม ----
+{name:"นาย จิตติพงศ์ สะตะ",date:"1 สิงหาคม 2569",loc:"samutprakarn",phone:"083-686-8175"},
+{name:"นาย สาคร มนต์นำโชค",date:"2 สิงหาคม 2569",loc:"samutprakarn",phone:"099-617-7391"},
+{name:"นาย ประสพ ชุมศรี",date:"3 สิงหาคม 2569",loc:"samutprakarn",phone:"081-919-0430"},
+{name:"นางสาว สุนันทา ลิ้มศริ",date:"4 สิงหาคม 2569",loc:"samutprakarn",phone:"086-043-1997"},
+{name:"นาย สุวัฒน์ ชุมพร",date:"5 สิงหาคม 2569",loc:"samutprakarn",phone:"093-365-4718"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"6 สิงหาคม 2569",loc:"samutprakarn",phone:"080-6105-687"},
+{name:"นาย สุริยะ คชเสนี",date:"7 สิงหาคม 2569",loc:"samutprakarn",phone:"099-216-6888"},
+{name:"นาย ไพโรจน์ พุ่มเดช",date:"8 สิงหาคม 2569",loc:"samutprakarn",phone:"081-5476-861"},
+{name:"นายเสรี ศรีสุนาครัว",date:"9 สิงหาคม 2569",loc:"samutprakarn",phone:"080-6202-189"},
+{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"10 สิงหาคม 2569",loc:"samutprakarn",phone:"098-165-6465"},
+{name:"นาย ถิราวุธ เพชรชนะ",date:"11 สิงหาคม 2569",loc:"samutprakarn",phone:"081-682-3687"},
+{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"12 สิงหาคม 2569",loc:"samutprakarn",phone:"061-609-4884"},
+{name:"นาย เรืองกิตติ์ คงสบาย",date:"13 สิงหาคม 2569",loc:"samutprakarn",phone:"085-152-1253"},
+{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"14 สิงหาคม 2569",loc:"samutprakarn",phone:"086-5050-846"},
+{name:"นาย รุจิกร ไพรินทร์",date:"15 สิงหาคม 2569",loc:"samutprakarn",phone:"089-128-1517"},
+{name:"นาง จำรัส พลายสุขแสง",date:"16 สิงหาคม 2569",loc:"samutprakarn",phone:"084-660-2012"},
+{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"17 สิงหาคม 2569",loc:"samutprakarn",phone:"089-501-0165"},
+{name:"นาย สำเริง น้อยวานิช",date:"18 สิงหาคม 2569",loc:"samutprakarn",phone:"081-558-1198"},
+{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"19 สิงหาคม 2569",loc:"samutprakarn",phone:"081-853-8587"},
+{name:"นาย เรืองกิตติ์ คงสบาย",date:"20 สิงหาคม 2569",loc:"samutprakarn",phone:"085-152-1253"},
+{name:"นาย โชตินันต์ แช่มอุษา",date:"21 สิงหาคม 2569",loc:"samutprakarn",phone:"080-232-9703"},
+{name:"นาย โรจ จิรัชญาเจริญ",date:"22 สิงหาคม 2569",loc:"samutprakarn",phone:"063-939-7829"},
+{name:"นาย บพิธ ประโยชน์คุณากร",date:"23 สิงหาคม 2569",loc:"samutprakarn",phone:"089-817-3231"},
+{name:"นาย สมบูรณ์ ปราบใหญ่",date:"24 สิงหาคม 2569",loc:"samutprakarn",phone:"089-303-4044"},
+{name:"นายปรัชญา สมบูรณ์",date:"25 สิงหาคม 2569",loc:"samutprakarn",phone:"098-9570-795"},
+{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"26 สิงหาคม 2569",loc:"samutprakarn",phone:"081-646-8411"},
+{name:"นาย พุฒิ สมบูรณ์",date:"27 สิงหาคม 2569",loc:"samutprakarn",phone:"081-665-7687"},
+{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"28 สิงหาคม 2569",loc:"samutprakarn",phone:"085-803-3978"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"29 สิงหาคม 2569",loc:"samutprakarn",phone:"089-9259-969"},
+{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"30 สิงหาคม 2569",loc:"samutprakarn",phone:"065-513-8570"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"31 สิงหาคม 2569",loc:"samutprakarn",phone:"089-9259-969"},
 // ---- สภ. บ้านคลองสวน มิถุนายน ----
 {name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"1 มิถุนายน 2569",loc:"bankhlongsuon",phone:"061-609-4884"},
 {name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"2 มิถุนายน 2569",loc:"bankhlongsuon",phone:"089-501-0165"},
 {name:"นาย เรืองกิตติ์ คงสบาย",date:"3 มิถุนายน 2569",loc:"bankhlongsuon",phone:"085-152-1253"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"4 มิถุนายน 2569",loc:"bankhlongsuon",phone:"081-547-6861"},
+{name:"นาย ไพโรจน์ พุ่มเดช",date:"4 มิถุนายน 2569",loc:"bankhlongsuon",phone:"081-5476-861"},
 {name:"นาย รุจิกร ไพรินทร์",date:"5 มิถุนายน 2569",loc:"bankhlongsuon",phone:"089-128-1517"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"6 มิถุนายน 2569",loc:"bankhlongsuon",phone:"089-925-9969"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"6 มิถุนายน 2569",loc:"bankhlongsuon",phone:"089-9259-969"},
 {name:"นาย สาคร มนต์นำโชค",date:"7 มิถุนายน 2569",loc:"bankhlongsuon",phone:"099-617-7391"},
 {name:"นางสาว สุนันทา ลิ้มศริ",date:"8 มิถุนายน 2569",loc:"bankhlongsuon",phone:"086-043-1997"},
 {name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"9 มิถุนายน 2569",loc:"bankhlongsuon",phone:"098-165-6465"},
@@ -287,7 +402,7 @@ const rawData = [
 {name:"นาย สุริยะ คชเสนี",date:"11 มิถุนายน 2569",loc:"bankhlongsuon",phone:"099-216-6888"},
 {name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"12 มิถุนายน 2569",loc:"bankhlongsuon",phone:"098-165-6465"},
 {name:"นาย จิตติพงศ์ สะตะ",date:"13 มิถุนายน 2569",loc:"bankhlongsuon",phone:"083-686-8175"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"14 มิถุนายน 2569",loc:"bankhlongsuon",phone:"098-957-0795"},
+{name:"นายปรัชญา สมบูรณ์",date:"14 มิถุนายน 2569",loc:"bankhlongsuon",phone:"098-9570-795"},
 {name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"15 มิถุนายน 2569",loc:"bankhlongsuon",phone:"065-513-8570"},
 {name:"นาย ถิราวุธ เพชรชนะ",date:"16 มิถุนายน 2569",loc:"bankhlongsuon",phone:"081-682-3687"},
 {name:"นาย สำเริง น้อยวานิช",date:"17 มิถุนายน 2569",loc:"bankhlongsuon",phone:"081-558-1198"},
@@ -299,11 +414,11 @@ const rawData = [
 {name:"นาย โรจ จิรัชญาเจริญ",date:"23 มิถุนายน 2569",loc:"bankhlongsuon",phone:"063-939-7829"},
 {name:"นาย เรืองกิตติ์ คงสบาย",date:"24 มิถุนายน 2569",loc:"bankhlongsuon",phone:"085-152-1253"},
 {name:"นาย โชตินันต์ แช่มอุษา",date:"25 มิถุนายน 2569",loc:"bankhlongsuon",phone:"080-232-9703"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"26 มิถุนายน 2569",loc:"bankhlongsuon",phone:"080-610-5687"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"26 มิถุนายน 2569",loc:"bankhlongsuon",phone:"080-6105-687"},
 {name:"นาง จำรัส พลายสุขแสง",date:"27 มิถุนายน 2569",loc:"bankhlongsuon",phone:"084-660-2012"},
 {name:"นาย พุฒิ สมบูรณ์",date:"28 มิถุนายน 2569",loc:"bankhlongsuon",phone:"081-665-7687"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"29 มิถุนายน 2569",loc:"bankhlongsuon",phone:"080-620-2189"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"30 มิถุนายน 2569",loc:"bankhlongsuon",phone:"086-505-0846"},
+{name:"นายเสรี ศรีสุนาครัว",date:"29 มิถุนายน 2569",loc:"bankhlongsuon",phone:"080-6202-189"},
+{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"30 มิถุนายน 2569",loc:"bankhlongsuon",phone:"086-5050-846"},
 // ---- สภ. บ้านคลองสวน กรกฎาคม ----
 {name:"นาย ประสพ ชุมศรี",date:"1 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"081-919-0430"},
 {name:"นาย รุจิกร ไพรินทร์",date:"2 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"089-128-1517"},
@@ -315,12 +430,12 @@ const rawData = [
 {name:"นางสาว สุนันทา ลิ้มศริ",date:"8 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"086-043-1997"},
 {name:"นาย สุริยะ คชเสนี",date:"9 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"099-216-6888"},
 {name:"นาย จิตติพงศ์ สะตะ",date:"10 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"083-686-8175"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"11 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"080-6202-189"},
+{name:"นายเสรี ศรีสุนาครัว",date:"11 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"080-6202-189"},
 {name:"นาย สาคร มนต์นำโชค",date:"12 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"099-617-7391"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"13 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"098-9570-795"},
+{name:"นายปรัชญา สมบูรณ์",date:"13 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"098-9570-795"},
 {name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"14 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"065-513-8570"},
 {name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"15 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"061-609-4884"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"16 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"080-6105-687"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"16 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"080-6105-687"},
 {name:"นาย โชตินันต์ แช่มอุษา",date:"17 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"080-232-9703"},
 {name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"18 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"085-803-3978"},
 {name:"นาง จำรัส พลายสุขแสง",date:"19 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"084-660-2012"},
@@ -335,7 +450,7 @@ const rawData = [
 {name:"นาย บพิธ ประโยชน์คุณากร",date:"28 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"089-817-3231"},
 {name:"นาย สุวัฒน์ ชุมพร",date:"29 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"093-365-4718"},
 {name:"นาย พุฒิ สมบูรณ์",date:"30 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"081-665-7687"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"31 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"086-5050-846"},
+{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"31 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"086-5050-846"},
 // ---- สภ. บ้านคลองสวน สิงหาคม ----
 {name:"นาย บพิธ ประโยชน์คุณากร",date:"1 สิงหาคม 2569",loc:"bankhlongsuon",phone:"089-817-3231"},
 {name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"2 สิงหาคม 2569",loc:"bankhlongsuon",phone:"089-501-0165"},
@@ -344,15 +459,15 @@ const rawData = [
 {name:"นาย ถิราวุธ เพชรชนะ",date:"5 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-682-3687"},
 {name:"นาย ประสพ ชุมศรี",date:"6 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-919-0430"},
 {name:"นาย ไพโรจน์ พุ่มเดช",date:"7 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-5476-861"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"8 สิงหาคม 2569",loc:"bankhlongsuon",phone:"080-6202-189"},
+{name:"นายเสรี ศรีสุนาครัว",date:"8 สิงหาคม 2569",loc:"bankhlongsuon",phone:"080-6202-189"},
 {name:"นาย สาคร มนต์นำโชค",date:"9 สิงหาคม 2569",loc:"bankhlongsuon",phone:"099-617-7391"},
 {name:"นางสาว สุนันทา ลิ้มศริ",date:"10 สิงหาคม 2569",loc:"bankhlongsuon",phone:"086-043-1997"},
 {name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"11 สิงหาคม 2569",loc:"bankhlongsuon",phone:"065-513-8570"},
 {name:"นาย สุวัฒน์ ชุมพร",date:"12 สิงหาคม 2569",loc:"bankhlongsuon",phone:"093-365-4718"},
 {name:"นาย อุดม ทรัพย์สิทธิกุล",date:"13 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-646-8411"},
 {name:"นาย สุริยะ คชเสนี",date:"14 สิงหาคม 2569",loc:"bankhlongsuon",phone:"099-216-6888"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"15 สิงหาคม 2569",loc:"bankhlongsuon",phone:"089-9259-969"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"16 สิงหาคม 2569",loc:"bankhlongsuon",phone:"098-9570-795"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"15 สิงหาคม 2569",loc:"bankhlongsuon",phone:"089-9259-969"},
+{name:"นายปรัชญา สมบูรณ์",date:"16 สิงหาคม 2569",loc:"bankhlongsuon",phone:"098-9570-795"},
 {name:"นาย รุจิกร ไพรินทร์",date:"17 สิงหาคม 2569",loc:"bankhlongsuon",phone:"089-128-1517"},
 {name:"นาย โชคชัย คชเสนี",date:"18 สิงหาคม 2569",loc:"bankhlongsuon",phone:"066-036-8888"},
 {name:"นาย โรจ จิรัชญาเจริญ",date:"19 สิงหาคม 2569",loc:"bankhlongsuon",phone:"063-939-7829"},
@@ -361,10 +476,10 @@ const rawData = [
 {name:"นาย จิตติพงศ์ สะตะ",date:"22 สิงหาคม 2569",loc:"bankhlongsuon",phone:"083-686-8175"},
 {name:"นาย พุฒิ สมบูรณ์",date:"23 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-665-7687"},
 {name:"พ.ต.อ. วิชัย ยุติธรรม",date:"24 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-853-8587"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"25 สิงหาคม 2569",loc:"bankhlongsuon",phone:"086-5050-846"},
+{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"25 สิงหาคม 2569",loc:"bankhlongsuon",phone:"086-5050-846"},
 {name:"นาย สำเริง น้อยวานิช",date:"26 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-558-1198"},
 {name:"นาย บพิธ ประโยชน์คุณากร",date:"27 สิงหาคม 2569",loc:"bankhlongsuon",phone:"089-817-3231"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"28 สิงหาคม 2569",loc:"bankhlongsuon",phone:"080-6105-687"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"28 สิงหาคม 2569",loc:"bankhlongsuon",phone:"080-6105-687"},
 {name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"29 สิงหาคม 2569",loc:"bankhlongsuon",phone:"085-803-3978"},
 {name:"นาง จำรัส พลายสุขแสง",date:"30 สิงหาคม 2569",loc:"bankhlongsuon",phone:"084-660-2012"},
 {name:"นาง จำรัส พลายสุขแสง",date:"31 สิงหาคม 2569",loc:"bankhlongsuon",phone:"084-660-2012"},
@@ -376,31 +491,31 @@ const rawData = [
 {name:"นาย โชคชัย คชเสนี",date:"5 มิถุนายน 2569",loc:"phrapradaeng",phone:"066-036-8888"},
 {name:"นาย รุจิกร ไพรินทร์",date:"6 มิถุนายน 2569",loc:"phrapradaeng",phone:"089-128-1517"},
 {name:"นาย โชคชัย คชเสนี",date:"7 มิถุนายน 2569",loc:"phrapradaeng",phone:"066-036-8888"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"8 มิถุนายน 2569",loc:"phrapradaeng",phone:"080-6202-189"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"9 มิถุนายน 2569",loc:"phrapradaeng",phone:"080-620-2189"},
+{name:"นายเสรี ศรีสุนาครัว",date:"8 มิถุนายน 2569",loc:"phrapradaeng",phone:"080-6202-189"},
+{name:"นายเสรี ศรีสุนาครัว",date:"9 มิถุนายน 2569",loc:"phrapradaeng",phone:"080-6202-189"},
 {name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"10 มิถุนายน 2569",loc:"phrapradaeng",phone:"061-609-4884"},
 {name:"นางสาว สุนันทา ลิ้มศริ",date:"11 มิถุนายน 2569",loc:"phrapradaeng",phone:"086-043-1997"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"12 มิถุนายน 2569",loc:"phrapradaeng",phone:"086-505-0846"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"13 มิถุนายน 2569",loc:"phrapradaeng",phone:"081-547-6861"},
+{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"12 มิถุนายน 2569",loc:"phrapradaeng",phone:"086-5050-846"},
+{name:"นาย ไพโรจน์ พุ่มเดช",date:"13 มิถุนายน 2569",loc:"phrapradaeng",phone:"081-5476-861"},
 {name:"นาย สุริยะ คชเสนี",date:"14 มิถุนายน 2569",loc:"phrapradaeng",phone:"099-216-6888"},
 {name:"นาย สมบูรณ์ ปราบใหญ่",date:"15 มิถุนายน 2569",loc:"phrapradaeng",phone:"089-303-4044"},
 {name:"นาย สำเริง น้อยวานิช",date:"16 มิถุนายน 2569",loc:"phrapradaeng",phone:"081-558-1198"},
 {name:"นาย เรืองกิตติ์ คงสบาย",date:"17 มิถุนายน 2569",loc:"phrapradaeng",phone:"085-152-1253"},
 {name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"18 มิถุนายน 2569",loc:"phrapradaeng",phone:"098-165-6465"},
 {name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"19 มิถุนายน 2569",loc:"phrapradaeng",phone:"089-501-0165"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"20 มิถุนายน 2569",loc:"phrapradaeng",phone:"089-925-9969"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"20 มิถุนายน 2569",loc:"phrapradaeng",phone:"089-9259-969"},
 {name:"นาย บพิธ ประโยชน์คุณากร",date:"21 มิถุนายน 2569",loc:"phrapradaeng",phone:"089-817-3231"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"22 มิถุนายน 2569",loc:"phrapradaeng",phone:"098-957-0795"},
+{name:"นายปรัชญา สมบูรณ์",date:"22 มิถุนายน 2569",loc:"phrapradaeng",phone:"098-9570-795"},
 {name:"นาย พุฒิ สมบูรณ์",date:"23 มิถุนายน 2569",loc:"phrapradaeng",phone:"081-665-7687"},
 {name:"นาย โรจ จิรัชญาเจริญ",date:"24 มิถุนายน 2569",loc:"phrapradaeng",phone:"063-939-7829"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"25 มิถุนายน 2569",loc:"phrapradaeng",phone:"080-610-5687"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"25 มิถุนายน 2569",loc:"phrapradaeng",phone:"080-6105-687"},
 {name:"นาย โชตินันต์ แช่มอุษา",date:"26 มิถุนายน 2569",loc:"phrapradaeng",phone:"080-232-9703"},
 {name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"27 มิถุนายน 2569",loc:"phrapradaeng",phone:"065-513-8570"},
 {name:"นาง จำรัส พลายสุขแสง",date:"28 มิถุนายน 2569",loc:"phrapradaeng",phone:"084-660-2012"},
 {name:"พ.ต.อ. วิชัย ยุติธรรม",date:"29 มิถุนายน 2569",loc:"phrapradaeng",phone:"081-853-8587"},
-{name:"ว่าที่ร้อยตรี วีรวัชร์ รักษ์นิธิวงศ์",date:"30 มิถุนายน 2569",loc:"phrapradaeng",phone:"080-276-7555"},
+{name:"นาย ประสพ ชุมศรี",date:"30 มิถุนายน 2569",loc:"phrapradaeng",phone:"081-919-0430"},
 // ---- สภ. พระประแดง กรกฎาคม ----
-{name:"นาย เสรี ศรีสุนาครัว",date:"1 กรกฎาคม 2569",loc:"phrapradaeng",phone:"080-6202-189"},
+{name:"นายเสรี ศรีสุนาครัว",date:"1 กรกฎาคม 2569",loc:"phrapradaeng",phone:"080-6202-189"},
 {name:"นาย สุวัฒน์ ชุมพร",date:"2 กรกฎาคม 2569",loc:"phrapradaeng",phone:"093-365-4718"},
 {name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"3 กรกฎาคม 2569",loc:"phrapradaeng",phone:"098-165-6465"},
 {name:"นาย รุจิกร ไพรินทร์",date:"4 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-128-1517"},
@@ -408,44 +523,44 @@ const rawData = [
 {name:"นางสาว สุนันทา ลิ้มศริ",date:"6 กรกฎาคม 2569",loc:"phrapradaeng",phone:"086-043-1997"},
 {name:"นาย สุริยะ คชเสนี",date:"7 กรกฎาคม 2569",loc:"phrapradaeng",phone:"099-216-6888"},
 {name:"นาย สำเริง น้อยวานิช",date:"8 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-558-1198"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"9 กรกฎาคม 2569",loc:"phrapradaeng",phone:"086-5050-846"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"10 กรกฎาคม 2569",loc:"phrapradaeng",phone:"080-6105-687"},
+{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"9 กรกฎาคม 2569",loc:"phrapradaeng",phone:"086-5050-846"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"10 กรกฎาคม 2569",loc:"phrapradaeng",phone:"080-6105-687"},
 {name:"นาย ไพโรจน์ พุ่มเดช",date:"11 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-5476-861"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"12 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-6823687"},
+{name:"นาย ถิราวุธ เพชรชนะ",date:"12 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-682-3687"},
 {name:"นาย ประสพ ชุมศรี",date:"13 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-919-0430"},
 {name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"14 กรกฎาคม 2569",loc:"phrapradaeng",phone:"061-609-4884"},
 {name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"15 กรกฎาคม 2569",loc:"phrapradaeng",phone:"065-513-8570"},
 {name:"นาย โชตินันต์ แช่มอุษา",date:"16 กรกฎาคม 2569",loc:"phrapradaeng",phone:"080-232-9703"},
 {name:"นาย จิตติพงศ์ สะตะ",date:"17 กรกฎาคม 2569",loc:"phrapradaeng",phone:"083-686-8175"},
 {name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"18 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-501-0165"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"19 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-9259-969"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"19 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-9259-969"},
 {name:"นางสาว สุนันทา ลิ้มศริ",date:"20 กรกฎาคม 2569",loc:"phrapradaeng",phone:"086-043-1997"},
 {name:"นาย ถิราวุธ เพชรชนะ",date:"21 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-682-3687"},
 {name:"พ.ต.อ. วิชัย ยุติธรรม",date:"22 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-853-8587"},
 {name:"นาย โรจ จิรัชญาเจริญ",date:"23 กรกฎาคม 2569",loc:"phrapradaeng",phone:"063-939-7829"},
 {name:"นาย เรืองกิตติ์ คงสบาย",date:"24 กรกฎาคม 2569",loc:"phrapradaeng",phone:"085-152-1253"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"25 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-9259-969"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"25 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-9259-969"},
 {name:"นาย สมบูรณ์ ปราบใหญ่",date:"26 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-303-4044"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"27 กรกฎาคม 2569",loc:"phrapradaeng",phone:"098-957-7995"},
+{name:"นายปรัชญา สมบูรณ์",date:"27 กรกฎาคม 2569",loc:"phrapradaeng",phone:"098-9570-795"},
 {name:"นาย พุฒิ สมบูรณ์",date:"28 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-665-7687"},
 {name:"นาย โชคชัย คชเสนี",date:"29 กรกฎาคม 2569",loc:"phrapradaeng",phone:"066-036-8888"},
-{name:"ว่าที่ร้อยตรี วีรวัชร์ รักษ์นิธิวงศ์",date:"30 กรกฎาคม 2569",loc:"phrapradaeng",phone:"080-276-7555"},
+{name:"นาย สมบูรณ์ ปราบใหญ่",date:"30 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-303-4044"},
 {name:"นาย สุริยะ คชเสนี",date:"31 กรกฎาคม 2569",loc:"phrapradaeng",phone:"099-216-6888"},
 // ---- สภ. พระประแดง สิงหาคม ----
 {name:"นาย โชคชัย คชเสนี",date:"1 สิงหาคม 2569",loc:"phrapradaeng",phone:"066-036-8888"},
 {name:"นาย โรจ จิรัชญาเจริญ",date:"2 สิงหาคม 2569",loc:"phrapradaeng",phone:"063-939-7829"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"3 สิงหาคม 2569",loc:"phrapradaeng",phone:"080-6202-189"},
+{name:"นายเสรี ศรีสุนาครัว",date:"3 สิงหาคม 2569",loc:"phrapradaeng",phone:"080-6202-189"},
 {name:"นาย สุวัฒน์ ชุมพร",date:"4 สิงหาคม 2569",loc:"phrapradaeng",phone:"093-365-4718"},
 {name:"นาย สุริยะ คชเสนี",date:"5 สิงหาคม 2569",loc:"phrapradaeng",phone:"099-216-6888"},
 {name:"นางสาว สุนันทา ลิ้มศริ",date:"6 สิงหาคม 2569",loc:"phrapradaeng",phone:"086-043-1997"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"7 สิงหาคม 2569",loc:"phrapradaeng",phone:"086-5050-846"},
+{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"7 สิงหาคม 2569",loc:"phrapradaeng",phone:"086-5050-846"},
 {name:"นาย รุจิกร ไพรินทร์",date:"8 สิงหาคม 2569",loc:"phrapradaeng",phone:"089-128-1517"},
 {name:"นาย ไพโรจน์ พุ่มเดช",date:"9 สิงหาคม 2569",loc:"phrapradaeng",phone:"081-5476-861"},
 {name:"นาย ประสพ ชุมศรี",date:"10 สิงหาคม 2569",loc:"phrapradaeng",phone:"081-919-0430"},
 {name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"11 สิงหาคม 2569",loc:"phrapradaeng",phone:"061-609-4884"},
 {name:"นาย จิตติพงศ์ สะตะ",date:"12 สิงหาคม 2569",loc:"phrapradaeng",phone:"083-686-8175"},
 {name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"13 สิงหาคม 2569",loc:"phrapradaeng",phone:"098-165-6465"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"14 สิงหาคม 2569",loc:"phrapradaeng",phone:"080-6105-687"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"14 สิงหาคม 2569",loc:"phrapradaeng",phone:"080-6105-687"},
 {name:"นาง จำรัส พลายสุขแสง",date:"15 สิงหาคม 2569",loc:"phrapradaeng",phone:"084-660-2012"},
 {name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"16 สิงหาคม 2569",loc:"phrapradaeng",phone:"065-513-8570"},
 {name:"นาย สมบูรณ์ ปราบใหญ่",date:"17 สิงหาคม 2569",loc:"phrapradaeng",phone:"089-303-4044"},
@@ -453,8 +568,8 @@ const rawData = [
 {name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"19 สิงหาคม 2569",loc:"phrapradaeng",phone:"089-501-0165"},
 {name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"20 สิงหาคม 2569",loc:"phrapradaeng",phone:"085-803-3978"},
 {name:"นาย โรจ จิรัชญาเจริญ",date:"21 สิงหาคม 2569",loc:"phrapradaeng",phone:"063-939-7829"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"22 สิงหาคม 2569",loc:"phrapradaeng",phone:"089-9259-969"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"23 สิงหาคม 2569",loc:"phrapradaeng",phone:"098-9570-795"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"22 สิงหาคม 2569",loc:"phrapradaeng",phone:"089-9259-969"},
+{name:"นายปรัชญา สมบูรณ์",date:"23 สิงหาคม 2569",loc:"phrapradaeng",phone:"098-9570-795"},
 {name:"นาย โชคชัย คชเสนี",date:"24 สิงหาคม 2569",loc:"phrapradaeng",phone:"066-036-8888"},
 {name:"นาย สำเริง น้อยวานิช",date:"25 สิงหาคม 2569",loc:"phrapradaeng",phone:"081-558-1198"},
 {name:"พ.ต.อ. วิชัย ยุติธรรม",date:"26 สิงหาคม 2569",loc:"phrapradaeng",phone:"081-853-8587"},
@@ -463,108 +578,13 @@ const rawData = [
 {name:"นาย พุฒิ สมบูรณ์",date:"29 สิงหาคม 2569",loc:"phrapradaeng",phone:"081-665-7687"},
 {name:"นาย โชคชัย คชเสนี",date:"30 สิงหาคม 2569",loc:"phrapradaeng",phone:"066-036-8888"},
 {name:"นาย สุริยะ คชเสนี",date:"31 สิงหาคม 2569",loc:"phrapradaeng",phone:"099-216-6888"},
-// ---- สภ. พระสมุทรเจดีย์ มิถุนายน ----
-{name:"นาย จิตติพงศ์ สะตะ",date:"1 มิถุนายน 2569",loc:"samutprakarn",phone:"083-686-8175"},
-{name:"นาย ประสพ ชุมศรี",date:"2 มิถุนายน 2569",loc:"samutprakarn",phone:"081-919-0430"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"3 มิถุนายน 2569",loc:"samutprakarn",phone:"093-365-4718"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"4 มิถุนายน 2569",loc:"samutprakarn",phone:"085-152-1253"},
-{name:"นาย สุริยะ คชเสนี",date:"5 มิถุนายน 2569",loc:"samutprakarn",phone:"099-216-6888"},
-{name:"นาย สาคร มนต์นำโชค",date:"6 มิถุนายน 2569",loc:"samutprakarn",phone:"099-617-7391"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"7 มิถุนายน 2569",loc:"samutprakarn",phone:"086-569-3483"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"8 มิถุนายน 2569",loc:"samutprakarn",phone:"086-505-0846"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"9 มิถุนายน 2569",loc:"samutprakarn",phone:"086-043-1997"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"10 มิถุนายน 2569",loc:"samutprakarn",phone:"081-682-3687"},
-{name:"นาย สำเริง น้อยวานิช",date:"11 มิถุนายน 2569",loc:"samutprakarn",phone:"081-558-1198"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"12 มิถุนายน 2569",loc:"samutprakarn",phone:"080-938-6461"},
-{name:"นาย รุจิกร ไพรินทร์",date:"13 มิถุนายน 2569",loc:"samutprakarn",phone:"089-128-1517"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"14 มิถุนายน 2569",loc:"samutprakarn",phone:"080-620-2189"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"15 มิถุนายน 2569",loc:"samutprakarn",phone:"098-165-6465"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"16 มิถุนายน 2569",loc:"samutprakarn",phone:"061-609-4884"},
-{name:"นาง จำรัส พลายสุขแสง",date:"17 มิถุนายน 2569",loc:"samutprakarn",phone:"084-660-2012"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"18 มิถุนายน 2569",loc:"samutprakarn",phone:"080-610-5687"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"19 มิถุนายน 2569",loc:"samutprakarn",phone:"081-646-8411"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"20 มิถุนายน 2569",loc:"samutprakarn",phone:"086-043-1997"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"21 มิถุนายน 2569",loc:"samutprakarn",phone:"089-501-0165"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"22 มิถุนายน 2569",loc:"samutprakarn",phone:"089-303-4044"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"23 มิถุนายน 2569",loc:"samutprakarn",phone:"065-513-8570"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"24 มิถุนายน 2569",loc:"samutprakarn",phone:"081-833-8587"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"25 มิถุนายน 2569",loc:"samutprakarn",phone:"063-939-7829"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"26 มิถุนายน 2569",loc:"samutprakarn",phone:"098-957-0795"},
-{name:"นาย พุฒิ สมบูรณ์",date:"27 มิถุนายน 2569",loc:"samutprakarn",phone:"081-665-7687"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"28 มิถุนายน 2569",loc:"samutprakarn",phone:"089-817-3231"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"29 มิถุนายน 2569",loc:"samutprakarn",phone:"089-925-9969"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"30 มิถุนายน 2569",loc:"samutprakarn",phone:"081-646-8411"},
-// ---- สภ. พระสมุทรเจดีย์ กรกฎาคม ----
-{name:"นาย รุจิกร ไพรินทร์",date:"1 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-128-1517"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"2 กรกฎาคม 2569",loc:"samutprakarn",phone:"086-043-1997"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"3 กรกฎาคม 2569",loc:"samutprakarn",phone:"080-610-5687"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"4 กรกฎาคม 2569",loc:"samutprakarn",phone:"086-569-3483"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"5 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-925-9969"},
-{name:"นาย ประสพ ชุมศรี",date:"6 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-919-0430"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"7 กรกฎาคม 2569",loc:"samutprakarn",phone:"093-365-4718"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"8 กรกฎาคม 2569",loc:"samutprakarn",phone:"086-505-0846"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"9 กรกฎาคม 2569",loc:"samutprakarn",phone:"080-938-6461"},
-{name:"นาย สุริยะ คชเสนี",date:"10 กรกฎาคม 2569",loc:"samutprakarn",phone:"099-216-6888"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"11 กรกฎาคม 2569",loc:"samutprakarn",phone:"061-609-4884"},
-{name:"นาง จำรัส พลายสุขแสง",date:"12 กรกฎาคม 2569",loc:"samutprakarn",phone:"084-660-2012"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"13 กรกฎาคม 2569",loc:"samutprakarn",phone:"098-165-6465"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"14 กรกฎาคม 2569",loc:"samutprakarn",phone:"080-683-6145"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"15 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-501-0165"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"16 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-682-3687"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"17 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-646-8411"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"18 กรกฎาคม 2569",loc:"samutprakarn",phone:"098-957-0795"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"19 กรกฎาคม 2569",loc:"samutprakarn",phone:"065-513-8570"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"20 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-303-4044"},
-{name:"นาย สำเริง น้อยวานิช",date:"21 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-558-1198"},
-{name:"นาย ประสพ ชุมศรี",date:"22 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-919-0430"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"23 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-833-8587"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"24 กรกฎาคม 2569",loc:"samutprakarn",phone:"083-686-8175"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"25 กรกฎาคม 2569",loc:"samutprakarn",phone:"063-939-7829"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"26 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-817-3231"},
-{name:"นาย พุฒิ สมบูรณ์",date:"27 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-665-7687"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"28 กรกฎาคม 2569",loc:"samutprakarn",phone:"098-957-0795"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"29 กรกฎาคม 2569",loc:"samutprakarn",phone:"085-803-3978"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"30 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-646-8411"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"31 กรกฎาคม 2569",loc:"samutprakarn",phone:"085-152-1253"},
-// ---- สภ. พระสมุทรเจดีย์ สิงหาคม ----
-{name:"นาย จิตติพงศ์ สะตะ",date:"1 สิงหาคม 2569",loc:"samutprakarn",phone:"083-686-8175"},
-{name:"นาย สาคร มนต์นำโชค",date:"2 สิงหาคม 2569",loc:"samutprakarn",phone:"099-617-7391"},
-{name:"นาย ประสพ ชุมศรี",date:"3 สิงหาคม 2569",loc:"samutprakarn",phone:"081-919-0430"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"4 สิงหาคม 2569",loc:"samutprakarn",phone:"086-043-1997"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"5 สิงหาคม 2569",loc:"samutprakarn",phone:"093-365-4718"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"6 สิงหาคม 2569",loc:"samutprakarn",phone:"080-610-5687"},
-{name:"นาย สุริยะ คชเสนี",date:"7 สิงหาคม 2569",loc:"samutprakarn",phone:"099-216-6888"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"8 สิงหาคม 2569",loc:"samutprakarn",phone:"086-569-3483"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"9 สิงหาคม 2569",loc:"samutprakarn",phone:"080-620-2189"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"10 สิงหาคม 2569",loc:"samutprakarn",phone:"098-165-6465"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"11 สิงหาคม 2569",loc:"samutprakarn",phone:"081-682-3687"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"12 สิงหาคม 2569",loc:"samutprakarn",phone:"061-609-4884"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"13 สิงหาคม 2569",loc:"samutprakarn",phone:"085-152-1253"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"14 สิงหาคม 2569",loc:"samutprakarn",phone:"086-505-0846"},
-{name:"นาย รุจิกร ไพรินทร์",date:"15 สิงหาคม 2569",loc:"samutprakarn",phone:"089-128-1517"},
-{name:"นาง จำรัส พลายสุขแสง",date:"16 สิงหาคม 2569",loc:"samutprakarn",phone:"084-660-2012"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"17 สิงหาคม 2569",loc:"samutprakarn",phone:"089-501-0165"},
-{name:"นาย สำเริง น้อยวานิช",date:"18 สิงหาคม 2569",loc:"samutprakarn",phone:"081-558-1198"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"19 สิงหาคม 2569",loc:"samutprakarn",phone:"081-833-8587"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"20 สิงหาคม 2569",loc:"samutprakarn",phone:"085-152-1253"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"21 สิงหาคม 2569",loc:"samutprakarn",phone:"080-938-6461"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"22 สิงหาคม 2569",loc:"samutprakarn",phone:"063-939-7829"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"23 สิงหาคม 2569",loc:"samutprakarn",phone:"089-817-3231"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"24 สิงหาคม 2569",loc:"samutprakarn",phone:"089-303-4044"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"25 สิงหาคม 2569",loc:"samutprakarn",phone:"098-957-0795"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"26 สิงหาคม 2569",loc:"samutprakarn",phone:"081-646-8411"},
-{name:"นาย พุฒิ สมบูรณ์",date:"27 สิงหาคม 2569",loc:"samutprakarn",phone:"081-665-7687"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"28 สิงหาคม 2569",loc:"samutprakarn",phone:"085-803-3978"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"29 สิงหาคม 2569",loc:"samutprakarn",phone:"089-925-9969"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"30 สิงหาคม 2569",loc:"samutprakarn",phone:"065-513-8570"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"31 สิงหาคม 2569",loc:"samutprakarn",phone:"089-925-9969"},
 // ---- สภ. สำโรงใต้ มิถุนายน ----
 {name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"1 มิถุนายน 2569",loc:"samrongtai",phone:"089-501-0165"},
 {name:"นาย สุวัฒน์ ชุมพร",date:"2 มิถุนายน 2569",loc:"samrongtai",phone:"093-365-4718"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"3 มิถุนายน 2569",loc:"samrongtai",phone:"080-610-5687"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"4 มิถุนายน 2569",loc:"samrongtai",phone:"086-505-0846"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"3 มิถุนายน 2569",loc:"samrongtai",phone:"080-6105-687"},
+{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"4 มิถุนายน 2569",loc:"samrongtai",phone:"086-5050-846"},
 {name:"นาย โชตินันต์ แช่มอุษา",date:"5 มิถุนายน 2569",loc:"samrongtai",phone:"080-232-9703"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"6 มิถุนายน 2569",loc:"samrongtai",phone:"081-547-6861"},
+{name:"นาย ไพโรจน์ พุ่มเดช",date:"6 มิถุนายน 2569",loc:"samrongtai",phone:"081-5476-861"},
 {name:"นาย สำเริง น้อยวานิช",date:"7 มิถุนายน 2569",loc:"samrongtai",phone:"081-558-1198"},
 {name:"นาย สมบูรณ์ ปราบใหญ่",date:"8 มิถุนายน 2569",loc:"samrongtai",phone:"089-303-4044"},
 {name:"นาย ประสพ ชุมศรี",date:"9 มิถุนายน 2569",loc:"samrongtai",phone:"081-919-0430"},
@@ -574,9 +594,9 @@ const rawData = [
 {name:"นางสาว สุนันทา ลิ้มศริ",date:"13 มิถุนายน 2569",loc:"samrongtai",phone:"086-043-1997"},
 {name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"14 มิถุนายน 2569",loc:"samrongtai",phone:"061-609-4884"},
 {name:"ว่าที่ร้อยตรี วีรวัชร์ รักษ์นิธิวงศ์",date:"15 มิถุนายน 2569",loc:"samrongtai",phone:"080-276-7555"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"16 มิถุนายน 2569",loc:"samrongtai",phone:"098-957-0795"},
+{name:"นายปรัชญา สมบูรณ์",date:"16 มิถุนายน 2569",loc:"samrongtai",phone:"098-9570-795"},
 {name:"นาย รุจิกร ไพรินทร์",date:"17 มิถุนายน 2569",loc:"samrongtai",phone:"089-128-1517"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"18 มิถุนายน 2569",loc:"samrongtai",phone:"080-620-2189"},
+{name:"นายเสรี ศรีสุนาครัว",date:"18 มิถุนายน 2569",loc:"samrongtai",phone:"080-6202-189"},
 {name:"นาย จิตติพงศ์ สะตะ",date:"19 มิถุนายน 2569",loc:"samrongtai",phone:"083-686-8175"},
 {name:"นาย ถิราวุธ เพชรชนะ",date:"20 มิถุนายน 2569",loc:"samrongtai",phone:"081-682-3687"},
 {name:"นาง จำรัส พลายสุขแสง",date:"21 มิถุนายน 2569",loc:"samrongtai",phone:"084-660-2012"},
@@ -588,27 +608,27 @@ const rawData = [
 {name:"นาย รุจิกร ไพรินทร์",date:"27 มิถุนายน 2569",loc:"samrongtai",phone:"089-128-1517"},
 {name:"นาย โรจ จิรัชญาเจริญ",date:"28 มิถุนายน 2569",loc:"samrongtai",phone:"063-939-7829"},
 {name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"29 มิถุนายน 2569",loc:"samrongtai",phone:"085-803-3978"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"30 มิถุนายน 2569",loc:"samrongtai",phone:"089-925-9969"},
-// ---- สภ. สำโรงใต้ กรกฎาคม (อัปเดต 4 ก.ค. = นางสาว สุนันทา ลิ้มศริ) ----
-{name:"นาย ปรัชญา สมบูรณ์",date:"1 กรกฎาคม 2569",loc:"samrongtai",phone:"098-9570-795"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"30 มิถุนายน 2569",loc:"samrongtai",phone:"089-9259-969"},
+// ---- สภ. สำโรงใต้ กรกฎาคม ----
+{name:"นายปรัชญา สมบูรณ์",date:"1 กรกฎาคม 2569",loc:"samrongtai",phone:"098-9570-795"},
 {name:"นาย สาคร มนต์นำโชค",date:"2 กรกฎาคม 2569",loc:"samrongtai",phone:"099-617-7391"},
 {name:"นาย รุจิกร ไพรินทร์",date:"3 กรกฎาคม 2569",loc:"samrongtai",phone:"089-128-1517"},
 {name:"นางสาว สุนันทา ลิ้มศริ",date:"4 กรกฎาคม 2569",loc:"samrongtai",phone:"086-043-1997"},
 {name:"นาย ไพโรจน์ พุ่มเดช",date:"5 กรกฎาคม 2569",loc:"samrongtai",phone:"081-5476-861"},
 {name:"นาย สำเริง น้อยวานิช",date:"6 กรกฎาคม 2569",loc:"samrongtai",phone:"081-558-1198"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"7 กรกฎาคม 2569",loc:"samrongtai",phone:"086-5050-846"},
+{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"7 กรกฎาคม 2569",loc:"samrongtai",phone:"086-5050-846"},
 {name:"นาย สุริยะ คชเสนี",date:"8 กรกฎาคม 2569",loc:"samrongtai",phone:"099-216-6888"},
 {name:"นาย สุวัฒน์ ชุมพร",date:"9 กรกฎาคม 2569",loc:"samrongtai",phone:"093-365-4718"},
 {name:"นาย เรืองกิตติ์ คงสบาย",date:"10 กรกฎาคม 2569",loc:"samrongtai",phone:"085-152-1253"},
 {name:"นาย จิตติพงศ์ สะตะ",date:"11 กรกฎาคม 2569",loc:"samrongtai",phone:"083-686-8175"},
-{name:"ว่าที่ร้อยตรี วีรวัชร์ รักษ์นิธิวงศ์",date:"12 กรกฎาคม 2569",loc:"samrongtai",phone:"080-276-7555"},
+{name:"นาย ประสพ ชุมศรี",date:"12 กรกฎาคม 2569",loc:"samrongtai",phone:"081-919-0430"},
 {name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"13 กรกฎาคม 2569",loc:"samrongtai",phone:"061-609-4884"},
 {name:"นาย ประสพ ชุมศรี",date:"14 กรกฎาคม 2569",loc:"samrongtai",phone:"081-919-0430"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"15 กรกฎาคม 2569",loc:"samrongtai",phone:"089-9259-969"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"15 กรกฎาคม 2569",loc:"samrongtai",phone:"089-9259-969"},
 {name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"16 กรกฎาคม 2569",loc:"samrongtai",phone:"089-501-0165"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"17 กรกฎาคม 2569",loc:"samrongtai",phone:"080-6105-687"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"17 กรกฎาคม 2569",loc:"samrongtai",phone:"080-6105-687"},
 {name:"นาง จำรัส พลายสุขแสง",date:"18 กรกฎาคม 2569",loc:"samrongtai",phone:"084-660-2012"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"19 กรกฎาคม 2569",loc:"samrongtai",phone:"080-6202-189"},
+{name:"นายเสรี ศรีสุนาครัว",date:"19 กรกฎาคม 2569",loc:"samrongtai",phone:"080-6202-189"},
 {name:"พ.ต.อ. วิชัย ยุติธรรม",date:"20 กรกฎาคม 2569",loc:"samrongtai",phone:"081-853-8587"},
 {name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"21 กรกฎาคม 2569",loc:"samrongtai",phone:"098-165-6465"},
 {name:"นาย สมบูรณ์ ปราบใหญ่",date:"22 กรกฎาคม 2569",loc:"samrongtai",phone:"089-303-4044"},
@@ -618,44 +638,43 @@ const rawData = [
 {name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"26 กรกฎาคม 2569",loc:"samrongtai",phone:"065-513-8570"},
 {name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"27 กรกฎาคม 2569",loc:"samrongtai",phone:"085-803-3978"},
 {name:"นางสาว สุนันทา ลิ้มศริ",date:"28 กรกฎาคม 2569",loc:"samrongtai",phone:"086-043-1997"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"29 กรกฎาคม 2569",loc:"samrongtai",phone:"089-9259-969"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"29 กรกฎาคม 2569",loc:"samrongtai",phone:"089-9259-969"},
 {name:"นาย บพิธ ประโยชน์คุณากร",date:"30 กรกฎาคม 2569",loc:"samrongtai",phone:"089-817-3231"},
 {name:"นาย พุฒิ สมบูรณ์",date:"31 กรกฎาคม 2569",loc:"samrongtai",phone:"081-665-7687"},
 // ---- สภ. สำโรงใต้ สิงหาคม ----
 {name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"1 สิงหาคม 2569",loc:"samrongtai",phone:"085-803-3978"},
 {name:"นาย ไพโรจน์ พุ่มเดช",date:"2 สิงหาคม 2569",loc:"samrongtai",phone:"081-5476-861"},
 {name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"3 สิงหาคม 2569",loc:"samrongtai",phone:"061-609-4884"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"4 สิงหาคม 2569",loc:"samrongtai",phone:"089-9259-969"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"4 สิงหาคม 2569",loc:"samrongtai",phone:"089-9259-969"},
 {name:"นาย ประสพ ชุมศรี",date:"5 สิงหาคม 2569",loc:"samrongtai",phone:"081-919-0430"},
 {name:"นาย เรืองกิตติ์ คงสบาย",date:"6 สิงหาคม 2569",loc:"samrongtai",phone:"085-152-1253"},
 {name:"นาย รุจิกร ไพรินทร์",date:"7 สิงหาคม 2569",loc:"samrongtai",phone:"089-128-1517"},
 {name:"นางสาว สุนันทา ลิ้มศริ",date:"8 สิงหาคม 2569",loc:"samrongtai",phone:"086-043-1997"},
 {name:"นาย สมบูรณ์ ปราบใหญ่",date:"9 สิงหาคม 2569",loc:"samrongtai",phone:"089-303-4044"},
 {name:"นาย สำเริง น้อยวานิช",date:"10 สิงหาคม 2569",loc:"samrongtai",phone:"081-558-1198"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"11 สิงหาคม 2569",loc:"samrongtai",phone:"086-5050-846"},
+{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"11 สิงหาคม 2569",loc:"samrongtai",phone:"086-5050-846"},
 {name:"นาย สุริยะ คชเสนี",date:"12 สิงหาคม 2569",loc:"samrongtai",phone:"099-216-6888"},
 {name:"นาย สุวัฒน์ ชุมพร",date:"13 สิงหาคม 2569",loc:"samrongtai",phone:"093-365-4718"},
 {name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"14 สิงหาคม 2569",loc:"samrongtai",phone:"089-501-0165"},
 {name:"นาย จิตติพงศ์ สะตะ",date:"15 สิงหาคม 2569",loc:"samrongtai",phone:"083-686-8175"},
 {name:"นาย สำเริง น้อยวานิช",date:"16 สิงหาคม 2569",loc:"samrongtai",phone:"081-558-1198"},
-{name:"นาย ปรัชญา สมบูรณ์",date:"17 สิงหาคม 2569",loc:"samrongtai",phone:"098-9570-795"},
+{name:"นายปรัชญา สมบูรณ์",date:"17 สิงหาคม 2569",loc:"samrongtai",phone:"098-9570-795"},
 {name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"18 สิงหาคม 2569",loc:"samrongtai",phone:"098-165-6465"},
 {name:"นาย โชตินันต์ แช่มอุษา",date:"19 สิงหาคม 2569",loc:"samrongtai",phone:"080-232-9703"},
 {name:"นาย โรจ จิรัชญาเจริญ",date:"20 สิงหาคม 2569",loc:"samrongtai",phone:"063-939-7829"},
-{name:"นาย อนันตเดช ทิพเลิศ",date:"21 สิงหาคม 2569",loc:"samrongtai",phone:"080-6105-687"},
+{name:"นายอนันตเดช ทิพเลิศ",date:"21 สิงหาคม 2569",loc:"samrongtai",phone:"080-6105-687"},
 {name:"นาย ถิราวุธ เพชรชนะ",date:"22 สิงหาคม 2569",loc:"samrongtai",phone:"081-682-3687"},
-{name:"นาย เสรี ศรีสุนาครัว",date:"23 สิงหาคม 2569",loc:"samrongtai",phone:"080-6202-189"},
+{name:"นายเสรี ศรีสุนาครัว",date:"23 สิงหาคม 2569",loc:"samrongtai",phone:"080-6202-189"},
 {name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"24 สิงหาคม 2569",loc:"samrongtai",phone:"065-513-8570"},
 {name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"25 สิงหาคม 2569",loc:"samrongtai",phone:"085-803-3978"},
 {name:"นาย บพิธ ประโยชน์คุณากร",date:"26 สิงหาคม 2569",loc:"samrongtai",phone:"089-817-3231"},
 {name:"นาง จำรัส พลายสุขแสง",date:"27 สิงหาคม 2569",loc:"samrongtai",phone:"084-660-2012"},
 {name:"พ.ต.อ. วิชัย ยุติธรรม",date:"28 สิงหาคม 2569",loc:"samrongtai",phone:"081-853-8587"},
 {name:"นาย โชคชัย คชเสนี",date:"29 สิงหาคม 2569",loc:"samrongtai",phone:"066-036-8888"},
-{name:"นางสาว วิลาวัณย์ วัฒนวินิน",date:"30 สิงหาคม 2569",loc:"samrongtai",phone:"089-9259-969"},
+{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"30 สิงหาคม 2569",loc:"samrongtai",phone:"089-9259-969"},
 {name:"นาย พุฒิ สมบูรณ์",date:"31 สิงหาคม 2569",loc:"samrongtai",phone:"081-665-7687"},
 ];
 
-// ===== HELPERS =====
 const locLabel={court:"ศาลจังหวัด",samutprakarn:"สภ.พระสมุทรเจดีย์",bankhlongsuon:"สภ.บ้านคลองสวน",phrapradaeng:"สภ.พระประแดง",samrongtai:"สภ.สำโรงใต้"};
 const months=["มิถุนายน","กรกฎาคม","สิงหาคม"];
 function norm(n){return n.replace(/\s+/g,' ').trim().replace(/^(นาย|นาง|นางสาว|ว่าที่ร้อยตรี|พ\.ต\.อ\.|พ\.ต\.อ)\s*/,'').trim();}
@@ -663,7 +682,6 @@ function getMonth(d){for(const m of months)if(d.includes(m))return m;return '';}
 function parseDN(s){const m=s.match(/(\d+)\s+(มิถุนายน|กรกฎาคม|สิงหาคม)/);if(!m)return 0;return {มิถุนายน:6,กรกฎาคม:7,สิงหาคม:8}[m[2]]*100+parseInt(m[1]);}
 function dSort(a,b){return parseDN(a)-parseDN(b);}
 
-// Conflicts
 function findConflicts(){
   const m={};
   rawData.forEach(r=>{const k=norm(r.name)+'|'+r.date;if(!m[k])m[k]=[];m[k].push(r);});
@@ -675,7 +693,6 @@ const conflicts=findConflicts();
 const confKeys=new Set(conflicts.map(c=>c.key));
 function isCon(r){return confKeys.has(norm(r.name)+'|'+r.date);}
 
-// State
 let fMonth='all', fLoc='all', fSearch='', fConflict=false, activeTab='calendar';
 
 function getFiltered(){
@@ -688,7 +705,6 @@ function getFiltered(){
   });
 }
 
-// Controls
 function setMonth(btn){
   fMonth=btn.dataset.val;
   document.querySelectorAll('#monthBtns .fbtn').forEach(b=>b.classList.toggle('active',b===btn));
@@ -726,7 +742,6 @@ function resetAll(){
   renderAll();
 }
 
-// Tabs
 function switchTab(tab,btn){
   activeTab=tab;
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
@@ -743,29 +758,27 @@ function switchTabDirect(tab){
   document.getElementById(tab+'View').classList.add('active');
 }
 
-// Open in browser (LINE workaround)
 function openInBrowser(){
   const url=window.location.href;
-  // Try intent URL for Android Chrome
+
   const intentUrl='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
   window.location.href=intentUrl;
-  // Fallback: copy URL hint
+
   setTimeout(()=>{
     alert('กรุณาคัดลอกลิงก์นี้แล้วเปิดใน Chrome:\n'+url);
   },500);
 }
 
-// Render
 function renderAll(){
   const data=getFiltered();
-  // Stats
+
   const uniq=new Set(data.map(r=>norm(r.name)));
   const cm=conflicts.filter(c=>fMonth==='all'||c.date.includes(fMonth)).length;
   document.getElementById('statsBar').innerHTML=
     `<span class="stat">รายการ: <strong>${data.length}</strong></span>`+
     `<span class="stat">ทนาย: <strong>${uniq.size}</strong> คน</span>`+
     `<span class="stat" style="background:#fff5f5;border-color:#fc8181;">⚠️ ซ้ำซ้อน: <strong style="color:#c53030">${cm}</strong></span>`;
-  // Banner
+
   const banner=document.getElementById('conflictBanner');
   if(conflicts.length){
     banner.classList.add('show');
@@ -855,8 +868,6 @@ function renderConf(){
   el.innerHTML=h;
 }
 
-
-// ===== SWAP SYSTEM =====
 let swapLog = JSON.parse(localStorage.getItem('swapLog')||'[]');
 
 function saveSwap(){localStorage.setItem('swapLog',JSON.stringify(swapLog));}
@@ -947,7 +958,7 @@ function addSwap(){
   swapLog.push({from,to,loc,date:dateStr,note,savedAt});
   saveSwap();
   renderSwap();
-  // scroll to log
+
   document.getElementById('swapView').scrollTop=0;
 }
 
@@ -958,7 +969,6 @@ function delSwap(i){
   renderSwap();
 }
 
-// Init
 renderAll();
 </script>
 </body>
