@@ -1,975 +1,132 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-<meta name="x-apple-disable-message-reformatting">
-<title>ตารางเวรทนายความอาสา</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตรวจสอบการจดทะเบียนสมรส</title>
+<meta name="claude:search" content="แอปแนะนำวิธีตรวจสอบสถานะการจดทะเบียนสมรสผ่านแอป ThaiD แบบทีละขั้น มีภาพจำลองหน้าจอโทรศัพท์ที่เปลี่ยนตามขั้นตอน และตัวตรวจผลที่ให้เลือกสิ่งที่หน้าจอแสดง แล้วบอกผลว่าควรถอยหรือไปต่อ พร้อมข้อควรรู้ทางกฎหมายเรื่องฟ้องชู้">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:rgba(0,0,0,0.1)}
-body{font-family:'Sarabun','Tahoma',sans-serif;background:#f0f4f8;color:#2d3748;font-size:15px;min-height:100vh}
-
-.open-browser-bar{background:#1a365d;color:white;text-align:center;padding:10px 16px;font-size:0.82rem;display:flex;align-items:center;justify-content:center;gap:8px;position:sticky;top:0;z-index:999}
-.open-browser-bar a{color:#90cdf4;font-weight:700;text-decoration:underline}
-.open-btn{background:#3182ce;color:white;border:none;padding:6px 14px;border-radius:20px;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
-
-header{background:linear-gradient(135deg,#1a365d,#2b6cb0);color:white;padding:14px 16px}
-header h1{font-size:1.1rem;font-weight:bold;line-height:1.4}
-header p{font-size:0.78rem;opacity:0.85;margin-top:3px}
-
-.legend{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#f7fafc;border-bottom:1px solid #e2e8f0}
-.leg{display:flex;align-items:center;gap:4px;font-size:0.75rem;font-weight:600}
-.dot{width:12px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,0.15);flex-shrink:0}
-.dot-court{background:#fefcbf;border-color:#d69e2e}
-.dot-samutprakarn{background:#fed7d7;border-color:#e53e3e}
-.dot-bankhlongsuon{background:#feebc8;border-color:#dd6b20}
-.dot-phrapradaeng{background:#c6f6d5;border-color:#38a169}
-.dot-samrongtai{background:#bee3f8;border-color:#3182ce}
-
-.search-section{background:white;padding:12px;border-bottom:2px solid #e2e8f0;box-shadow:0 2px 4px rgba(0,0,0,0.05)}
-.search-wrap{position:relative;margin-bottom:10px}
-.search-wrap input{width:100%;padding:12px 16px 12px 42px;border:2px solid #cbd5e0;border-radius:10px;font-size:1rem;font-family:inherit;-webkit-appearance:none;appearance:none}
-.search-wrap input:focus{outline:none;border-color:#4299e1;box-shadow:0 0 0 3px rgba(66,153,225,0.2)}
-.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:1.1rem;pointer-events:none}
-.clear-search{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:#e2e8f0;border:none;border-radius:50%;width:22px;height:22px;font-size:0.75rem;cursor:pointer;display:none;align-items:center;justify-content:center;font-family:inherit}
-
-.filter-label{font-size:0.78rem;font-weight:700;color:#4a5568;margin-bottom:5px}
-.btn-group{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
-.fbtn{padding:7px 12px;border:2px solid #cbd5e0;border-radius:20px;background:white;font-size:0.8rem;font-weight:600;cursor:pointer;font-family:inherit;color:#4a5568;transition:all 0.15s;-webkit-appearance:none}
-.fbtn:active{transform:scale(0.95)}
-.fbtn.active{border-color:#2b6cb0;background:#ebf8ff;color:#2b6cb0}
-.fbtn.loc-court.active{background:#fefcbf;border-color:#d69e2e;color:#744210}
-.fbtn.loc-samutprakarn.active{background:#fed7d7;border-color:#e53e3e;color:#742a2a}
-.fbtn.loc-bankhlongsuon.active{background:#feebc8;border-color:#dd6b20;color:#744210}
-.fbtn.loc-phrapradaeng.active{background:#c6f6d5;border-color:#38a169;color:#22543d}
-.fbtn.loc-samrongtai.active{background:#bee3f8;border-color:#3182ce;color:#1a365d}
-.fbtn.conflict-btn.active{background:#fff5f5;border-color:#fc8181;color:#c53030}
-
-.tab-bar{display:flex;background:white;border-bottom:2px solid #e2e8f0;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.tab{flex:1;min-width:90px;padding:11px 6px;border:none;background:none;cursor:pointer;font-size:0.78rem;font-weight:700;color:#718096;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:inherit;white-space:nowrap;text-align:center}
-.tab.active{color:#2b6cb0;border-bottom-color:#3182ce}
-
-.stats-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#ebf8ff;border-bottom:1px solid #bee3f8;font-size:0.8rem}
-.stat{background:white;border-radius:6px;padding:4px 10px;border:1px solid #90cdf4}
-.stat strong{color:#2b6cb0}
-
-.conflict-banner{display:none;background:#fff5f5;border:2px solid #fc8181;border-radius:8px;margin:10px 12px;padding:10px 12px}
-.conflict-banner.show{display:block}
-.conflict-banner h3{color:#c53030;font-size:0.9rem;margin-bottom:7px}
-.conflict-item{background:white;border-left:4px solid #fc8181;padding:7px 10px;margin:4px 0;border-radius:4px;font-size:0.82rem;line-height:1.7}
-
-.main{padding:10px 12px}
-.month-title{font-size:1rem;font-weight:bold;color:#2b6cb0;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid #bee3f8;margin-top:16px}
-.month-title:first-child{margin-top:0}
-
-.card{background:white;border-radius:10px;margin-bottom:6px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-left:4px solid #e2e8f0}
-.card.conflict-card{border-left-color:#fc8181;background:#fff9f9}
-.card.loc-court{border-left-color:#d69e2e}
-.card.loc-samutprakarn{border-left-color:#e53e3e}
-.card.loc-bankhlongsuon{border-left-color:#dd6b20}
-.card.loc-phrapradaeng{border-left-color:#38a169}
-.card.loc-samrongtai{border-left-color:#3182ce}
-.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.card-name{font-weight:700;font-size:0.9rem;flex:1;line-height:1.4}
-.card-date{font-size:0.78rem;color:#718096;white-space:nowrap}
-.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
-.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:0.75rem;font-weight:700;border:1px solid rgba(0,0,0,0.1)}
-.badge-court{background:#fefcbf;color:#744210}
-.badge-samutprakarn{background:#fed7d7;color:#742a2a}
-.badge-bankhlongsuon{background:#feebc8;color:#744210}
-.badge-phrapradaeng{background:#c6f6d5;color:#22543d}
-.badge-samrongtai{background:#bee3f8;color:#1a365d}
-.card-phone{font-size:0.82rem;color:#3182ce;font-weight:600}
-.card-phone a{color:#3182ce;text-decoration:none}
-.conflict-tag{font-size:0.72rem;background:#fc8181;color:white;padding:1px 6px;border-radius:8px;font-weight:700}
-
-.lawyer-card{background:white;border-radius:10px;margin-bottom:8px;padding:11px 12px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
-.lawyer-name{font-weight:700;font-size:0.92rem;margin-bottom:7px;color:#2d3748}
-.lawyer-duties{display:flex;flex-wrap:wrap;gap:4px}
-.duty-tag{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:8px;font-size:0.75rem;font-weight:600;border:1px solid rgba(0,0,0,0.1)}
-.duty-tag.loc-court{background:#fefcbf;color:#744210}
-.duty-tag.loc-samutprakarn{background:#fed7d7;color:#742a2a}
-.duty-tag.loc-bankhlongsuon{background:#feebc8;color:#744210}
-.duty-tag.loc-phrapradaeng{background:#c6f6d5;color:#22543d}
-.duty-tag.loc-samrongtai{background:#bee3f8;color:#1a365d}
-.duty-tag.conflict-tag-duty{background:#fc8181;color:white}
-
-.no-results{text-align:center;color:#718096;padding:40px 20px;font-size:0.95rem}
-.view-panel{display:none}
-.view-panel.active{display:block}
-
-.conf-card{background:white;border-radius:10px;margin-bottom:8px;padding:11px 12px;border-left:4px solid #fc8181;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
-.conf-name{font-weight:700;color:#c53030;font-size:0.9rem;margin-bottom:4px}
-.conf-date{font-size:0.82rem;color:#4a5568;margin-bottom:6px}
-
-.swap-form{background:white;border-radius:10px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
-.swap-form h3{font-size:0.95rem;font-weight:700;color:#2b6cb0;margin-bottom:12px}
-.form-row{margin-bottom:10px}
-.form-label{font-size:0.8rem;font-weight:700;color:#4a5568;margin-bottom:4px;display:block}
-.form-select,.form-input{width:100%;padding:9px 12px;border:2px solid #cbd5e0;border-radius:8px;font-size:0.88rem;font-family:inherit;-webkit-appearance:none;background:white}
-.form-select:focus,.form-input:focus{outline:none;border-color:#4299e1}
-.swap-submit{width:100%;padding:10px;background:#2b6cb0;color:white;border:none;border-radius:8px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px}
-.swap-submit:active{background:#1a365d}
-.swap-card{background:white;border-radius:10px;margin-bottom:8px;padding:11px 12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-left:4px solid #4299e1}
-.swap-card .swap-who{font-size:0.9rem;font-weight:700;margin-bottom:4px;color:#2d3748}
-.swap-card .swap-detail{font-size:0.82rem;color:#718096;line-height:1.6}
-.swap-card .swap-del{float:right;background:#fc8181;color:white;border:none;border-radius:6px;padding:2px 8px;font-size:0.75rem;cursor:pointer;font-family:inherit}
-.swap-empty{text-align:center;color:#a0aec0;padding:30px;font-size:0.9rem}
-
-
-/* BOOKING SYSTEM */
-.bk-form{background:white;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.bk-form h3{font-size:1rem;font-weight:800;color:#2b6cb0;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #ebf8ff}
-.bk-row{margin-bottom:12px}
-.bk-label{font-size:0.8rem;font-weight:700;color:#4a5568;margin-bottom:5px;display:block}
-.bk-input{width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:0.95rem;font-family:inherit;-webkit-appearance:none;background:white;color:#2d3748}
-.bk-input:focus{outline:none;border-color:#4299e1;box-shadow:0 0 0 3px rgba(66,153,225,0.15)}
-.bk-days{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.bk-day{padding:6px 10px;border:2px solid #e2e8f0;border-radius:8px;background:white;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:inherit;color:#4a5568;-webkit-appearance:none;min-width:40px;text-align:center}
-.bk-day.selected{background:#3182ce;border-color:#2b6cb0;color:white}
-.bk-day:active{transform:scale(0.93)}
-.bk-locs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.bk-loc{padding:7px 12px;border:2px solid #e2e8f0;border-radius:20px;background:white;font-size:0.8rem;font-weight:600;cursor:pointer;font-family:inherit;color:#4a5568;-webkit-appearance:none}
-.bk-loc.sel-court{background:#fefcbf;border-color:#d69e2e;color:#744210}
-.bk-loc.sel-samutprakarn{background:#fed7d7;border-color:#e53e3e;color:#742a2a}
-.bk-loc.sel-bankhlongsuon{background:#feebc8;border-color:#dd6b20;color:#744210}
-.bk-loc.sel-phrapradaeng{background:#c6f6d5;border-color:#38a169;color:#22543d}
-.bk-loc.sel-samrongtai{background:#bee3f8;border-color:#3182ce;color:#1a365d}
-.bk-submit{width:100%;padding:12px;background:linear-gradient(135deg,#2b6cb0,#3182ce);color:white;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:6px;letter-spacing:0.3px}
-.bk-submit:active{opacity:0.85}
-.bk-entry{background:white;border-radius:10px;margin-bottom:8px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,0.08);border-left:4px solid #4299e1;position:relative}
-.bk-entry-name{font-weight:700;font-size:0.92rem;color:#1a365d;margin-bottom:5px}
-.bk-entry-info{font-size:0.82rem;color:#4a5568;line-height:1.7}
-.bk-del{position:absolute;top:10px;right:10px;background:#fed7d7;color:#c53030;border:none;border-radius:6px;padding:3px 9px;font-size:0.75rem;font-weight:700;cursor:pointer;font-family:inherit}
-.bk-section-title{font-weight:700;font-size:0.9rem;color:#2b6cb0;margin:14px 0 8px;display:flex;align-items:center;gap:6px}
-.bk-summary-card{background:white;border-radius:10px;padding:12px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
-.bk-summary-title{font-weight:700;font-size:0.88rem;margin-bottom:6px;color:#2d3748}
-.bk-chip{display:inline-block;padding:2px 8px;border-radius:8px;font-size:0.75rem;font-weight:600;margin:2px;border:1px solid rgba(0,0,0,0.08)}
-.bk-empty{text-align:center;color:#a0aec0;padding:24px;font-size:0.9rem}
-.bk-month-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.bk-mbtn{padding:7px 14px;border:2px solid #e2e8f0;border-radius:20px;background:white;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:inherit;color:#4a5568}
-.bk-mbtn.active{background:#ebf8ff;border-color:#3182ce;color:#2b6cb0}
-
-@media(min-width:600px){
-  .main{padding:14px 20px}
-  .search-section{padding:14px 20px}
-  .stats-bar{padding:8px 20px}
-  .conflict-banner{margin:10px 20px}
-}
+/* VOICE: เป็นกันเอง ตรงไปตรงมา แบบทนายบอกเพื่อน
+   IDEA: คู่มือหน้าจอราชการ + ตรายางคำเตือน
+   PICTURE: โทรศัพท์จำลองแอป ThaiD เปลี่ยนจอตามขั้นตอน
+   COLOUR/TYPE: น้ำเงินราชการ #16307a, ขาว, แดงตรายาง #d7262e / Kanit + IBM Plex Sans Thai
+   LAYOUT: ขั้นตอนซ้าย โทรศัพท์ขวา, ตัวตรวจผลเต็มความกว้าง, จอแคบเรียงลง */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0d1426);--card:light-dark(#fff,#16203a);--ink:light-dark(#111a33,#e8ecf7);--mute:light-dark(#56607a,#9aa6c4);--blue:light-dark(#16307a,#5b82ff);--blue2:light-dark(#e3e9fa,#1d2c55);--red:#d7262e;--teal:light-dark(#0b7a6b,#3fcfb8);--line:light-dark(#d9deea,#2a3658)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Kanit,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="open-browser-bar" id="lineBanner">
-  📱 หากปุ่มใช้งานไม่ได้ กรุณา <button class="open-btn" onclick="openInBrowser()">เปิดใน Browser</button>
-</div>
-
-<header>
-  <h1>📋 ตารางเวรทนายความอาสา</h1>
-  <p>โครงการให้คำปรึกษากฎหมาย | มิ.ย.–ส.ค. 2569</p>
-</header>
-
-<div class="legend">
-  <span class="leg"><span class="dot dot-court"></span>ศาลจังหวัด</span>
-  <span class="leg"><span class="dot dot-samutprakarn"></span>สภ.พระสมุทรเจดีย์</span>
-  <span class="leg"><span class="dot dot-bankhlongsuon"></span>สภ.บ้านคลองสวน</span>
-  <span class="leg"><span class="dot dot-phrapradaeng"></span>สภ.พระประแดง</span>
-  <span class="leg"><span class="dot dot-samrongtai"></span>สภ.สำโรงใต้</span>
-</div>
-
-<div class="search-section">
-  <div class="search-wrap">
-    <span class="search-icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="พิมพ์ชื่อทนายเพื่อค้นหา..." autocomplete="off" autocorrect="off" spellcheck="false" oninput="onSearch(this)">
-    <button class="clear-search" id="clearBtn" onclick="clearSearch()">✕</button>
+<style>
+.top{background:var(--blue);color:#fff;padding-bottom:0}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.top h1{font-size:clamp(32px,5vw,50px)}
+.lead{font-size:18px;opacity:.9;margin:12px 0 22px;max-width:34em}
+.steps{list-style:none;padding:0;margin:0 0 36px;display:grid;gap:10px}
+.steps button{width:100%;display:flex;gap:14px;align-items:center;text-align:start;min-height:56px;padding:10px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff}
+.steps button[aria-pressed=true]{background:#fff;color:#16307a;border-color:#fff}
+.steps .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:Kanit;background:rgba(255,255,255,.18)}
+.steps button[aria-pressed=true] .n{background:#16307a;color:#fff}
+.steps b{font-weight:600}.steps small{display:block;opacity:.8;font-size:14px}
+.phone{justify-self:center;width:min(300px,100%);aspect-ratio:9/16.5;background:#0b0f1c;border-radius:38px 38px 0 0;padding:12px 12px 0;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.scr{height:100%;background:#fff;color:#111a33;border-radius:28px 28px 0 0;overflow:hidden;display:flex;flex-direction:column;font-size:14px}
+.bar{background:#16307a;color:#fff;padding:22px 16px 14px;font-family:Kanit;font-size:17px}
+.body{padding:14px;display:grid;gap:10px;align-content:start;flex:1;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.tile{border:1px solid #d9deea;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center}
+.tile i{flex:none;width:30px;height:30px;border-radius:8px;background:#e3e9fa}
+.tile.hi{border:2px solid #d7262e;box-shadow:0 0 0 4px rgba(215,38,46,.12);font-weight:600}
+.tabs{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #d9deea;font-size:12px;text-align:center}
+.tabs span{padding:10px 0}.tabs .hi{color:#d7262e;font-weight:600;box-shadow:inset 0 3px #d7262e}
+.stat{border-radius:12px;padding:14px;background:#f4f6fb;text-align:center}
+.stat strong{display:block;font-family:Kanit;font-size:20px;color:#16307a;margin-top:4px}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}.phone{order:-1;width:min(260px,80%)}}
+</style>
+<header class="band top"><div class="wrap">
+  <div>
+    <h1>ตรวจสอบการจดทะเบียนสมรส<br>ด้วยแอป ThaiD</h1>
+    <p class="lead">ใช้เวลาไม่ถึงนาที — ให้เจ้าตัวเปิดแอป ThaiD ของเขาเองให้ดู แล้วไล่ตามสามขั้นนี้</p>
+    <ol class="steps" id="steps"></ol>
   </div>
+  <div class="phone" aria-hidden="true"><div class="scr" id="scr"></div></div>
+</div></header>
 
-  <div class="filter-label">📅 เดือน</div>
-  <div class="btn-group" id="monthBtns">
-    <button class="fbtn active" data-val="all" onclick="setMonth(this)">ทุกเดือน</button>
-    <button class="fbtn" data-val="มิถุนายน" onclick="setMonth(this)">มิถุนายน</button>
-    <button class="fbtn" data-val="กรกฎาคม" onclick="setMonth(this)">กรกฎาคม</button>
-    <button class="fbtn" data-val="สิงหาคม" onclick="setMonth(this)">สิงหาคม</button>
+<style>
+.chk .wrap{display:grid;gap:22px}
+.chk h2{font-size:clamp(26px,3.4vw,36px)}
+.chk p.q{color:var(--mute);margin:6px 0 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.opts button{min-height:64px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:start;font-weight:500}
+.opts button[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue2)}
+.res{border-radius:20px;padding:clamp(20px,3vw,32px);background:var(--card);border:1.5px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.res:empty{display:none}
+.stamp{width:150px;height:150px;border-radius:50%;border:5px double currentColor;display:grid;place-items:center;text-align:center;font-family:Kanit;font-size:22px;line-height:1.15;transform:rotate(-10deg);animation:stamp .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{transform:rotate(-10deg) scale(1.6);opacity:0}}
+.res h3{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.res p{margin:6px 0 0}
+.stop{color:var(--red)}.go{color:var(--teal)}.warn{color:#c77700}
+@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr);justify-items:start}.stamp{width:120px;height:120px;font-size:19px}}
+</style>
+<section class="band chk"><div class="wrap">
+  <div>
+    <h2>หน้าจอขึ้นว่าอะไร?</h2>
+    <p class="q">กดเลือกตามที่เห็นในเมนูทะเบียนสมรส</p>
   </div>
+  <div class="opts" id="opts"></div>
+  <div class="res" id="res" aria-live="polite"></div>
+</div></section>
 
-  <div class="filter-label">📍 สถานที่</div>
-  <div class="btn-group" id="locBtns">
-    <button class="fbtn active" data-val="all" onclick="setLoc(this)">ทุกที่</button>
-    <button class="fbtn loc-court" data-val="court" onclick="setLoc(this)">ศาลจังหวัด</button>
-    <button class="fbtn loc-samutprakarn" data-val="samutprakarn" onclick="setLoc(this)">พระสมุทรเจดีย์</button>
-    <button class="fbtn loc-bankhlongsuon" data-val="bankhlongsuon" onclick="setLoc(this)">บ้านคลองสวน</button>
-    <button class="fbtn loc-phrapradaeng" data-val="phrapradaeng" onclick="setLoc(this)">พระประแดง</button>
-    <button class="fbtn loc-samrongtai" data-val="samrongtai" onclick="setLoc(this)">สำโรงใต้</button>
-  </div>
-
-  <div class="btn-group">
-    <button class="fbtn conflict-btn" id="conflictBtn" onclick="toggleConflict()">⚠️ แสดงเฉพาะที่ซ้ำซ้อน</button>
-    <button class="fbtn" onclick="resetAll()" style="background:#fff5f5;border-color:#fc8181;color:#c53030">✕ ล้างทั้งหมด</button>
-  </div>
-</div>
-
-<div class="tab-bar">
-  <button class="tab active" id="tab-calendar" onclick="switchTab('calendar',this)">📅 ตามวัน</button>
-  <button class="tab" id="tab-bylawyer" onclick="switchTab('bylawyer',this)">👤 ตามทนาย</button>
-  <button class="tab" id="tab-conflicts" onclick="switchTab('conflicts',this)">⚠️ ซ้ำซ้อน</button>
-  <button class="tab" id="tab-swap" onclick="switchTab('swap',this)">🔄 สลับเวร</button>
-</div>
-
-<div id="statsBar" class="stats-bar"></div>
-<div id="conflictBanner" class="conflict-banner"></div>
-
-<div class="main">
-  <div id="calendarView" class="view-panel active"></div>
-  <div id="bylawyerView" class="view-panel"></div>
-  <div id="conflictsView" class="view-panel"></div>
-  <div id="swapView" class="view-panel"></div>
-</div>
+<style>
+.law{background:var(--blue2)}
+.law .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.law h2{grid-column:1/-1;font-size:clamp(24px,3vw,32px)}
+.note{background:var(--card);border-radius:16px;padding:20px}
+.note h3{font-size:19px;margin-bottom:6px;color:var(--blue)}
+.note p{margin:0;color:var(--ink)}
+footer{padding:20px max(5vw,16px) 36px;color:var(--mute);font-size:14px;text-align:center}
+</style>
+<section class="band law"><div class="wrap">
+  <h2>ข้อควรรู้ก่อนเชื่อหน้าจอ</h2>
+  <div class="note"><h3>ดูได้เฉพาะของตัวเอง</h3><p>ThaiD แสดงข้อมูลของเจ้าของบัญชีเท่านั้น ต้องให้อีกฝ่ายเปิดแอปของเขาเองให้ดูต่อหน้า ภาพหน้าจอที่ส่งมาทางแชตอาจถูกตัดต่อได้</p></div>
+  <div class="note"><h3>ทำไม "จดทะเบียน" จึงสำคัญ</h3><p>คู่สมรสที่จดทะเบียนแล้วฟ้องเรียกค่าทดแทนจากผู้ที่มาแสดงตัวโดยเปิดเผยเชิงชู้สาวกับสามีหรือภริยาของตนได้ (ป.พ.พ. มาตรา 1523 วรรคสอง) แต่สิทธินี้มีเฉพาะการสมรสที่จดทะเบียนเท่านั้น</p></div>
+  <div class="note"><h3>ไม่จด ≠ โสด</h3><p>คนที่ไม่ได้จดทะเบียนอาจอยู่กินกับคนอื่นหรือมีลูกด้วยกันอยู่ หน้าจอบอกได้แค่สถานะตามกฎหมาย ไม่ได้บอกความจริงทั้งหมด</p></div>
+  <div class="note"><h3>ถ้าแอปไม่แสดงข้อมูล</h3><p>ข้อมูลอาจยังไม่เชื่อมต่อ หรือจดทะเบียนในต่างประเทศ ตรวจซ้ำได้ที่สำนักงานเขตหรือที่ว่าการอำเภอ</p></div>
+</div></section>
+<footer>สำนักกฎหมายวีอาร์ลอว์ · ทนายคิว · ข้อมูลทั่วไป ไม่ใช่คำปรึกษาเฉพาะคดี</footer>
 
 <script>
-
-const rawData = [
-// ---- ศาลจังหวัด มิถุนายน ----
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"2 มิถุนายน 2569",loc:"court",phone:"065-513-8570"},
-{name:"นาย ประสพ ชุมศรี",date:"4 มิถุนายน 2569",loc:"court",phone:"081-919-0430"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"5 มิถุนายน 2569",loc:"court",phone:"081-5476-861"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"8 มิถุนายน 2569",loc:"court",phone:"061-609-4884"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"9 มิถุนายน 2569",loc:"court",phone:"089-817-3231"},
-{name:"ว่าที่ร้อยตรี วีรวัชร์ รักษ์นิธิวงศ์",date:"10 มิถุนายน 2569",loc:"court",phone:"080-276-7555"},
-{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"11 มิถุนายน 2569",loc:"court",phone:"086-5050-846"},
-{name:"นาย โชคชัย คชเสนี",date:"12 มิถุนายน 2569",loc:"court",phone:"066-036-8888"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"15 มิถุนายน 2569",loc:"court",phone:"089-501-0165"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"16 มิถุนายน 2569",loc:"court",phone:"081-853-8587"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"17 มิถุนายน 2569",loc:"court",phone:"089-303-4044"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"18 มิถุนายน 2569",loc:"court",phone:"095-641-4255"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"19 มิถุนายน 2569",loc:"court",phone:"086-043-1997"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"22 มิถุนายน 2569",loc:"court",phone:"063-939-7829"},
-{name:"นาง จำรัส พลายสุขแสง",date:"23 มิถุนายน 2569",loc:"court",phone:"084-660-2012"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"24 มิถุนายน 2569",loc:"court",phone:"085-803-3978"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"25 มิถุนายน 2569",loc:"court",phone:"098-165-6465"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"26 มิถุนายน 2569",loc:"court",phone:"085-152-1253"},
-{name:"นายปรัชญา สมบูรณ์",date:"29 มิถุนายน 2569",loc:"court",phone:"098-9570-795"},
-{name:"นาย พุฒิ สมบูรณ์",date:"30 มิถุนายน 2569",loc:"court",phone:"081-665-7687"},
-// ---- ศาลจังหวัด กรกฎาคม ----
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"1 กรกฎาคม 2569",loc:"court",phone:"085-803-3978"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"2 กรกฎาคม 2569",loc:"court",phone:"080-6105-687"},
-{name:"นาย ประสพ ชุมศรี",date:"3 กรกฎาคม 2569",loc:"court",phone:"081-919-0430"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"6 กรกฎาคม 2569",loc:"court",phone:"089-9259-969"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"7 กรกฎาคม 2569",loc:"court",phone:"081-5476-861"},
-{name:"นาย โชคชัย คชเสนี",date:"8 กรกฎาคม 2569",loc:"court",phone:"066-036-8888"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"9 กรกฎาคม 2569",loc:"court",phone:"065-513-8570"},
-{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"10 กรกฎาคม 2569",loc:"court",phone:"086-5050-846"},
-{name:"นาย สำเริง น้อยวานิช",date:"13 กรกฎาคม 2569",loc:"court",phone:"081-558-1198"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"14 กรกฎาคม 2569",loc:"court",phone:"093-365-4718"},
-{name:"นาย สุริยะ คชเสนี",date:"15 กรกฎาคม 2569",loc:"court",phone:"099-216-6888"},
-{name:"นาย ประสพ ชุมศรี",date:"16 กรกฎาคม 2569",loc:"court",phone:"081-919-0430"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"17 กรกฎาคม 2569",loc:"court",phone:"065-513-8570"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"20 กรกฎาคม 2569",loc:"court",phone:"085-803-3978"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"21 กรกฎาคม 2569",loc:"court",phone:"081-646-8411"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"22 กรกฎาคม 2569",loc:"court",phone:"089-817-3231"},
-{name:"นายปรัชญา สมบูรณ์",date:"23 กรกฎาคม 2569",loc:"court",phone:"098-9570-795"},
-{name:"นาย โชคชัย คชเสนี",date:"24 กรกฎาคม 2569",loc:"court",phone:"066-036-8888"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"27 กรกฎาคม 2569",loc:"court",phone:"081-646-8411"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"31 กรกฎาคม 2569",loc:"court",phone:"081-682-3687"},
-// ---- ศาลจังหวัด สิงหาคม ----
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"3 สิงหาคม 2569",loc:"court",phone:"085-803-3978"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"4 สิงหาคม 2569",loc:"court",phone:"081-646-8411"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"5 สิงหาคม 2569",loc:"court",phone:"081-646-8411"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"6 สิงหาคม 2569",loc:"court",phone:"089-817-3231"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"7 สิงหาคม 2569",loc:"court",phone:"095-641-4255"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"10 สิงหาคม 2569",loc:"court",phone:"085-803-3978"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"11 สิงหาคม 2569",loc:"court",phone:"081-646-8411"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"13 สิงหาคม 2569",loc:"court",phone:"080-232-9703"},
-{name:"นาย โชคชัย คชเสนี",date:"14 สิงหาคม 2569",loc:"court",phone:"066-036-8888"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"17 สิงหาคม 2569",loc:"court",phone:"081-853-8587"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"18 สิงหาคม 2569",loc:"court",phone:"081-646-8411"},
-{name:"นาย สุริยะ คชเสนี",date:"19 สิงหาคม 2569",loc:"court",phone:"099-216-6888"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"20 สิงหาคม 2569",loc:"court",phone:"080-6105-687"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"21 สิงหาคม 2569",loc:"court",phone:"089-9259-969"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"24 สิงหาคม 2569",loc:"court",phone:"085-803-3978"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"25 สิงหาคม 2569",loc:"court",phone:"081-682-3687"},
-{name:"ว่าที่ร้อยตรี วีรวัชร์ รักษ์นิธิวงศ์",date:"26 สิงหาคม 2569",loc:"court",phone:"080-276-7555"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"27 สิงหาคม 2569",loc:"court",phone:"063-939-7829"},
-{name:"นาย โชคชัย คชเสนี",date:"28 สิงหาคม 2569",loc:"court",phone:"066-036-8888"},
-{name:"นายเสรี ศรีสุนาครัว",date:"31 สิงหาคม 2569",loc:"court",phone:"080-6202-189"},
-// ---- สภ. พระสมุทรเจดีย์ มิถุนายน ----
-{name:"นาย จิตติพงศ์ สะตะ",date:"1 มิถุนายน 2569",loc:"samutprakarn",phone:"095-641-4255"},
-{name:"นาย ประสพ ชุมศรี",date:"2 มิถุนายน 2569",loc:"samutprakarn",phone:"081-919-0430"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"3 มิถุนายน 2569",loc:"samutprakarn",phone:"093-365-4718"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"4 มิถุนายน 2569",loc:"samutprakarn",phone:"085-152-1253"},
-{name:"นาย สุริยะ คชเสนี",date:"5 มิถุนายน 2569",loc:"samutprakarn",phone:"099-216-6888"},
-{name:"นาย สาคร มนต์นำโชค",date:"6 มิถุนายน 2569",loc:"samutprakarn",phone:"099-617-7391"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"7 มิถุนายน 2569",loc:"samutprakarn",phone:"081-5476-861"},
-{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"8 มิถุนายน 2569",loc:"samutprakarn",phone:"086-5050-846"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"9 มิถุนายน 2569",loc:"samutprakarn",phone:"086-043-1997"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"10 มิถุนายน 2569",loc:"samutprakarn",phone:"081-682-3687"},
-{name:"นาย สำเริง น้อยวานิช",date:"11 มิถุนายน 2569",loc:"samutprakarn",phone:"081-558-1198"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"12 มิถุนายน 2569",loc:"samutprakarn",phone:"080-232-9703"},
-{name:"นาย รุจิกร ไพรินทร์",date:"13 มิถุนายน 2569",loc:"samutprakarn",phone:"089-128-1517"},
-{name:"นายเสรี ศรีสุนาครัว",date:"14 มิถุนายน 2569",loc:"samutprakarn",phone:"080-6202-189"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"15 มิถุนายน 2569",loc:"samutprakarn",phone:"098-165-6465"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"16 มิถุนายน 2569",loc:"samutprakarn",phone:"061-609-4884"},
-{name:"นาง จำรัส พลายสุขแสง",date:"17 มิถุนายน 2569",loc:"samutprakarn",phone:"084-660-2012"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"18 มิถุนายน 2569",loc:"samutprakarn",phone:"080-6105-687"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"19 มิถุนายน 2569",loc:"samutprakarn",phone:"081-646-8411"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"20 มิถุนายน 2569",loc:"samutprakarn",phone:"086-043-1997"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"21 มิถุนายน 2569",loc:"samutprakarn",phone:"089-501-0165"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"22 มิถุนายน 2569",loc:"samutprakarn",phone:"089-303-4044"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"23 มิถุนายน 2569",loc:"samutprakarn",phone:"065-513-8570"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"24 มิถุนายน 2569",loc:"samutprakarn",phone:"081-853-8587"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"25 มิถุนายน 2569",loc:"samutprakarn",phone:"063-939-7829"},
-{name:"นายปรัชญา สมบูรณ์",date:"26 มิถุนายน 2569",loc:"samutprakarn",phone:"098-9570-795"},
-{name:"นาย พุฒิ สมบูรณ์",date:"27 มิถุนายน 2569",loc:"samutprakarn",phone:"081-665-7687"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"28 มิถุนายน 2569",loc:"samutprakarn",phone:"089-817-3231"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"29 มิถุนายน 2569",loc:"samutprakarn",phone:"089-9259-969"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"30 มิถุนายน 2569",loc:"samutprakarn",phone:"081-646-8411"},
-// ---- สภ. พระสมุทรเจดีย์ กรกฎาคม ----
-{name:"นาย รุจิกร ไพรินทร์",date:"1 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-128-1517"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"2 กรกฎาคม 2569",loc:"samutprakarn",phone:"086-043-1997"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"3 กรกฎาคม 2569",loc:"samutprakarn",phone:"080-6105-687"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"4 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-5476-861"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"5 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-9259-969"},
-{name:"นาย ประสพ ชุมศรี",date:"6 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-919-0430"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"7 กรกฎาคม 2569",loc:"samutprakarn",phone:"093-365-4718"},
-{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"8 กรกฎาคม 2569",loc:"samutprakarn",phone:"086-5050-846"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"9 กรกฎาคม 2569",loc:"samutprakarn",phone:"080-232-9703"},
-{name:"นาย สุริยะ คชเสนี",date:"10 กรกฎาคม 2569",loc:"samutprakarn",phone:"099-216-6888"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"11 กรกฎาคม 2569",loc:"samutprakarn",phone:"061-609-4884"},
-{name:"นาง จำรัส พลายสุขแสง",date:"12 กรกฎาคม 2569",loc:"samutprakarn",phone:"084-660-2012"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"13 กรกฎาคม 2569",loc:"samutprakarn",phone:"098-165-6465"},
-{name:"นายเสรี ศรีสุนาครัว",date:"14 กรกฎาคม 2569",loc:"samutprakarn",phone:"080-6202-189"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"15 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-501-0165"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"16 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-682-3687"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"17 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-646-8411"},
-{name:"นายปรัชญา สมบูรณ์",date:"18 กรกฎาคม 2569",loc:"samutprakarn",phone:"098-9570-795"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"19 กรกฎาคม 2569",loc:"samutprakarn",phone:"065-513-8570"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"20 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-303-4044"},
-{name:"นาย สำเริง น้อยวานิช",date:"21 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-558-1198"},
-{name:"นาย ประสพ ชุมศรี",date:"22 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-919-0430"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"23 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-853-8587"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"24 กรกฎาคม 2569",loc:"samutprakarn",phone:"095-641-4255"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"25 กรกฎาคม 2569",loc:"samutprakarn",phone:"063-939-7829"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"26 กรกฎาคม 2569",loc:"samutprakarn",phone:"089-817-3231"},
-{name:"นาย พุฒิ สมบูรณ์",date:"27 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-665-7687"},
-{name:"นายปรัชญา สมบูรณ์",date:"28 กรกฎาคม 2569",loc:"samutprakarn",phone:"098-9570-795"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"29 กรกฎาคม 2569",loc:"samutprakarn",phone:"085-803-3978"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"30 กรกฎาคม 2569",loc:"samutprakarn",phone:"081-646-8411"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"31 กรกฎาคม 2569",loc:"samutprakarn",phone:"085-152-1253"},
-// ---- สภ. พระสมุทรเจดีย์ สิงหาคม ----
-{name:"นาย จิตติพงศ์ สะตะ",date:"1 สิงหาคม 2569",loc:"samutprakarn",phone:"095-641-4255"},
-{name:"นาย สาคร มนต์นำโชค",date:"2 สิงหาคม 2569",loc:"samutprakarn",phone:"099-617-7391"},
-{name:"นาย ประสพ ชุมศรี",date:"3 สิงหาคม 2569",loc:"samutprakarn",phone:"081-919-0430"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"4 สิงหาคม 2569",loc:"samutprakarn",phone:"086-043-1997"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"5 สิงหาคม 2569",loc:"samutprakarn",phone:"093-365-4718"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"6 สิงหาคม 2569",loc:"samutprakarn",phone:"080-6105-687"},
-{name:"นาย สุริยะ คชเสนี",date:"7 สิงหาคม 2569",loc:"samutprakarn",phone:"099-216-6888"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"8 สิงหาคม 2569",loc:"samutprakarn",phone:"081-5476-861"},
-{name:"นายเสรี ศรีสุนาครัว",date:"9 สิงหาคม 2569",loc:"samutprakarn",phone:"080-6202-189"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"10 สิงหาคม 2569",loc:"samutprakarn",phone:"098-165-6465"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"11 สิงหาคม 2569",loc:"samutprakarn",phone:"081-682-3687"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"12 สิงหาคม 2569",loc:"samutprakarn",phone:"061-609-4884"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"13 สิงหาคม 2569",loc:"samutprakarn",phone:"085-152-1253"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"14 สิงหาคม 2569",loc:"samutprakarn",phone:"086-5050-846"},
-{name:"นาย รุจิกร ไพรินทร์",date:"15 สิงหาคม 2569",loc:"samutprakarn",phone:"089-128-1517"},
-{name:"นาง จำรัส พลายสุขแสง",date:"16 สิงหาคม 2569",loc:"samutprakarn",phone:"084-660-2012"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"17 สิงหาคม 2569",loc:"samutprakarn",phone:"089-501-0165"},
-{name:"นาย สำเริง น้อยวานิช",date:"18 สิงหาคม 2569",loc:"samutprakarn",phone:"081-558-1198"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"19 สิงหาคม 2569",loc:"samutprakarn",phone:"081-853-8587"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"20 สิงหาคม 2569",loc:"samutprakarn",phone:"085-152-1253"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"21 สิงหาคม 2569",loc:"samutprakarn",phone:"080-232-9703"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"22 สิงหาคม 2569",loc:"samutprakarn",phone:"063-939-7829"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"23 สิงหาคม 2569",loc:"samutprakarn",phone:"089-817-3231"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"24 สิงหาคม 2569",loc:"samutprakarn",phone:"089-303-4044"},
-{name:"นายปรัชญา สมบูรณ์",date:"25 สิงหาคม 2569",loc:"samutprakarn",phone:"098-9570-795"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"26 สิงหาคม 2569",loc:"samutprakarn",phone:"081-646-8411"},
-{name:"นาย พุฒิ สมบูรณ์",date:"27 สิงหาคม 2569",loc:"samutprakarn",phone:"081-665-7687"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"28 สิงหาคม 2569",loc:"samutprakarn",phone:"085-803-3978"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"29 สิงหาคม 2569",loc:"samutprakarn",phone:"089-9259-969"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"30 สิงหาคม 2569",loc:"samutprakarn",phone:"065-513-8570"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"31 สิงหาคม 2569",loc:"samutprakarn",phone:"089-9259-969"},
-// ---- สภ. บ้านคลองสวน มิถุนายน ----
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"1 มิถุนายน 2569",loc:"bankhlongsuon",phone:"061-609-4884"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"2 มิถุนายน 2569",loc:"bankhlongsuon",phone:"089-501-0165"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"3 มิถุนายน 2569",loc:"bankhlongsuon",phone:"085-152-1253"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"4 มิถุนายน 2569",loc:"bankhlongsuon",phone:"081-5476-861"},
-{name:"นาย รุจิกร ไพรินทร์",date:"5 มิถุนายน 2569",loc:"bankhlongsuon",phone:"089-128-1517"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"6 มิถุนายน 2569",loc:"bankhlongsuon",phone:"089-9259-969"},
-{name:"นาย สาคร มนต์นำโชค",date:"7 มิถุนายน 2569",loc:"bankhlongsuon",phone:"099-617-7391"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"8 มิถุนายน 2569",loc:"bankhlongsuon",phone:"086-043-1997"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"9 มิถุนายน 2569",loc:"bankhlongsuon",phone:"098-165-6465"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"10 มิถุนายน 2569",loc:"bankhlongsuon",phone:"093-365-4718"},
-{name:"นาย สุริยะ คชเสนี",date:"11 มิถุนายน 2569",loc:"bankhlongsuon",phone:"099-216-6888"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"12 มิถุนายน 2569",loc:"bankhlongsuon",phone:"098-165-6465"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"13 มิถุนายน 2569",loc:"bankhlongsuon",phone:"095-641-4255"},
-{name:"นายปรัชญา สมบูรณ์",date:"14 มิถุนายน 2569",loc:"bankhlongsuon",phone:"098-9570-795"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"15 มิถุนายน 2569",loc:"bankhlongsuon",phone:"065-513-8570"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"16 มิถุนายน 2569",loc:"bankhlongsuon",phone:"081-682-3687"},
-{name:"นาย สำเริง น้อยวานิช",date:"17 มิถุนายน 2569",loc:"bankhlongsuon",phone:"081-558-1198"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"18 มิถุนายน 2569",loc:"bankhlongsuon",phone:"081-853-8587"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"19 มิถุนายน 2569",loc:"bankhlongsuon",phone:"089-817-3231"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"20 มิถุนายน 2569",loc:"bankhlongsuon",phone:"085-803-3978"},
-{name:"นาย โชคชัย คชเสนี",date:"21 มิถุนายน 2569",loc:"bankhlongsuon",phone:"066-036-8888"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"22 มิถุนายน 2569",loc:"bankhlongsuon",phone:"081-646-8411"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"23 มิถุนายน 2569",loc:"bankhlongsuon",phone:"063-939-7829"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"24 มิถุนายน 2569",loc:"bankhlongsuon",phone:"085-152-1253"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"25 มิถุนายน 2569",loc:"bankhlongsuon",phone:"080-232-9703"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"26 มิถุนายน 2569",loc:"bankhlongsuon",phone:"080-6105-687"},
-{name:"นาง จำรัส พลายสุขแสง",date:"27 มิถุนายน 2569",loc:"bankhlongsuon",phone:"084-660-2012"},
-{name:"นาย พุฒิ สมบูรณ์",date:"28 มิถุนายน 2569",loc:"bankhlongsuon",phone:"081-665-7687"},
-{name:"นายเสรี ศรีสุนาครัว",date:"29 มิถุนายน 2569",loc:"bankhlongsuon",phone:"080-6202-189"},
-{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"30 มิถุนายน 2569",loc:"bankhlongsuon",phone:"086-5050-846"},
-// ---- สภ. บ้านคลองสวน กรกฎาคม ----
-{name:"นาย ประสพ ชุมศรี",date:"1 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"081-919-0430"},
-{name:"นาย รุจิกร ไพรินทร์",date:"2 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"089-128-1517"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"3 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"081-5476-861"},
-{name:"นาย สำเริง น้อยวานิช",date:"4 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"081-558-1198"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"5 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"089-501-0165"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"6 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"098-165-6465"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"7 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"081-682-3687"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"8 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"086-043-1997"},
-{name:"นาย สุริยะ คชเสนี",date:"9 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"099-216-6888"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"10 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"083-686-8175"},
-{name:"นายเสรี ศรีสุนาครัว",date:"11 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"080-6202-189"},
-{name:"นาย สาคร มนต์นำโชค",date:"12 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"099-617-7391"},
-{name:"นายปรัชญา สมบูรณ์",date:"13 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"098-9570-795"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"14 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"065-513-8570"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"15 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"061-609-4884"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"16 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"080-6105-687"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"17 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"080-232-9703"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"18 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"085-803-3978"},
-{name:"นาง จำรัส พลายสุขแสง",date:"19 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"084-660-2012"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"20 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"081-646-8411"},
-{name:"นาย โชคชัย คชเสนี",date:"21 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"066-036-8888"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"22 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"063-939-7829"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"23 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"081-646-8411"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"24 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"081-853-8587"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"25 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"089-817-3231"},
-{name:"นาง จำรัส พลายสุขแสง",date:"26 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"084-660-2012"},
-{name:"นาง จำรัส พลายสุขแสง",date:"27 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"084-660-2012"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"28 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"089-817-3231"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"29 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"093-365-4718"},
-{name:"นาย พุฒิ สมบูรณ์",date:"30 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"081-665-7687"},
-{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"31 กรกฎาคม 2569",loc:"bankhlongsuon",phone:"086-5050-846"},
-// ---- สภ. บ้านคลองสวน สิงหาคม ----
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"1 สิงหาคม 2569",loc:"bankhlongsuon",phone:"089-817-3231"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"2 สิงหาคม 2569",loc:"bankhlongsuon",phone:"089-501-0165"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"3 สิงหาคม 2569",loc:"bankhlongsuon",phone:"098-165-6465"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"4 สิงหาคม 2569",loc:"bankhlongsuon",phone:"061-609-4884"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"5 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-682-3687"},
-{name:"นาย ประสพ ชุมศรี",date:"6 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-919-0430"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"7 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-5476-861"},
-{name:"นายเสรี ศรีสุนาครัว",date:"8 สิงหาคม 2569",loc:"bankhlongsuon",phone:"080-6202-189"},
-{name:"นาย สาคร มนต์นำโชค",date:"9 สิงหาคม 2569",loc:"bankhlongsuon",phone:"099-617-7391"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"10 สิงหาคม 2569",loc:"bankhlongsuon",phone:"086-043-1997"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"11 สิงหาคม 2569",loc:"bankhlongsuon",phone:"065-513-8570"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"12 สิงหาคม 2569",loc:"bankhlongsuon",phone:"093-365-4718"},
-{name:"นาย อุดม ทรัพย์สิทธิกุล",date:"13 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-646-8411"},
-{name:"นาย สุริยะ คชเสนี",date:"14 สิงหาคม 2569",loc:"bankhlongsuon",phone:"099-216-6888"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"15 สิงหาคม 2569",loc:"bankhlongsuon",phone:"089-9259-969"},
-{name:"นายปรัชญา สมบูรณ์",date:"16 สิงหาคม 2569",loc:"bankhlongsuon",phone:"098-9570-795"},
-{name:"นาย รุจิกร ไพรินทร์",date:"17 สิงหาคม 2569",loc:"bankhlongsuon",phone:"089-128-1517"},
-{name:"นาย โชคชัย คชเสนี",date:"18 สิงหาคม 2569",loc:"bankhlongsuon",phone:"066-036-8888"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"19 สิงหาคม 2569",loc:"bankhlongsuon",phone:"063-939-7829"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"20 สิงหาคม 2569",loc:"bankhlongsuon",phone:"080-232-9703"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"21 สิงหาคม 2569",loc:"bankhlongsuon",phone:"085-152-1253"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"22 สิงหาคม 2569",loc:"bankhlongsuon",phone:"0095-641-4255"},
-{name:"นาย พุฒิ สมบูรณ์",date:"23 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-665-7687"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"24 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-853-8587"},
-{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"25 สิงหาคม 2569",loc:"bankhlongsuon",phone:"086-5050-846"},
-{name:"นาย สำเริง น้อยวานิช",date:"26 สิงหาคม 2569",loc:"bankhlongsuon",phone:"081-558-1198"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"27 สิงหาคม 2569",loc:"bankhlongsuon",phone:"089-817-3231"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"28 สิงหาคม 2569",loc:"bankhlongsuon",phone:"080-6105-687"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"29 สิงหาคม 2569",loc:"bankhlongsuon",phone:"085-803-3978"},
-{name:"นาง จำรัส พลายสุขแสง",date:"30 สิงหาคม 2569",loc:"bankhlongsuon",phone:"084-660-2012"},
-{name:"นาง จำรัส พลายสุขแสง",date:"31 สิงหาคม 2569",loc:"bankhlongsuon",phone:"084-660-2012"},
-// ---- สภ. พระประแดง มิถุนายน ----
-{name:"นาย สุวัฒน์ ชุมพร",date:"1 มิถุนายน 2569",loc:"phrapradaeng",phone:"093-365-4718"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"2 มิถุนายน 2569",loc:"phrapradaeng",phone:"081-682-3687"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"3 มิถุนายน 2569",loc:"phrapradaeng",phone:"095-641-4255"},
-{name:"นาย สุริยะ คชเสนี",date:"4 มิถุนายน 2569",loc:"phrapradaeng",phone:"099-216-6888"},
-{name:"นาย โชคชัย คชเสนี",date:"5 มิถุนายน 2569",loc:"phrapradaeng",phone:"066-036-8888"},
-{name:"นาย รุจิกร ไพรินทร์",date:"6 มิถุนายน 2569",loc:"phrapradaeng",phone:"089-128-1517"},
-{name:"นาย โชคชัย คชเสนี",date:"7 มิถุนายน 2569",loc:"phrapradaeng",phone:"066-036-8888"},
-{name:"นายเสรี ศรีสุนาครัว",date:"8 มิถุนายน 2569",loc:"phrapradaeng",phone:"080-6202-189"},
-{name:"นายเสรี ศรีสุนาครัว",date:"9 มิถุนายน 2569",loc:"phrapradaeng",phone:"080-6202-189"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"10 มิถุนายน 2569",loc:"phrapradaeng",phone:"061-609-4884"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"11 มิถุนายน 2569",loc:"phrapradaeng",phone:"086-043-1997"},
-{name:"นาย ภาณุวัฒน์ จุ้ยศิริ",date:"12 มิถุนายน 2569",loc:"phrapradaeng",phone:"086-5050-846"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"13 มิถุนายน 2569",loc:"phrapradaeng",phone:"081-5476-861"},
-{name:"นาย สุริยะ คชเสนี",date:"14 มิถุนายน 2569",loc:"phrapradaeng",phone:"099-216-6888"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"15 มิถุนายน 2569",loc:"phrapradaeng",phone:"089-303-4044"},
-{name:"นาย สำเริง น้อยวานิช",date:"16 มิถุนายน 2569",loc:"phrapradaeng",phone:"081-558-1198"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"17 มิถุนายน 2569",loc:"phrapradaeng",phone:"085-152-1253"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"18 มิถุนายน 2569",loc:"phrapradaeng",phone:"098-165-6465"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"19 มิถุนายน 2569",loc:"phrapradaeng",phone:"089-501-0165"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"20 มิถุนายน 2569",loc:"phrapradaeng",phone:"089-9259-969"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"21 มิถุนายน 2569",loc:"phrapradaeng",phone:"089-817-3231"},
-{name:"นายปรัชญา สมบูรณ์",date:"22 มิถุนายน 2569",loc:"phrapradaeng",phone:"098-9570-795"},
-{name:"นาย พุฒิ สมบูรณ์",date:"23 มิถุนายน 2569",loc:"phrapradaeng",phone:"081-665-7687"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"24 มิถุนายน 2569",loc:"phrapradaeng",phone:"063-939-7829"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"25 มิถุนายน 2569",loc:"phrapradaeng",phone:"080-6105-687"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"26 มิถุนายน 2569",loc:"phrapradaeng",phone:"080-232-9703"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"27 มิถุนายน 2569",loc:"phrapradaeng",phone:"065-513-8570"},
-{name:"นาง จำรัส พลายสุขแสง",date:"28 มิถุนายน 2569",loc:"phrapradaeng",phone:"084-660-2012"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"29 มิถุนายน 2569",loc:"phrapradaeng",phone:"081-853-8587"},
-{name:"นาย ประสพ ชุมศรี",date:"30 มิถุนายน 2569",loc:"phrapradaeng",phone:"081-919-0430"},
-// ---- สภ. พระประแดง กรกฎาคม ----
-{name:"นายเสรี ศรีสุนาครัว",date:"1 กรกฎาคม 2569",loc:"phrapradaeng",phone:"080-6202-189"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"2 กรกฎาคม 2569",loc:"phrapradaeng",phone:"093-365-4718"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"3 กรกฎาคม 2569",loc:"phrapradaeng",phone:"098-165-6465"},
-{name:"นาย รุจิกร ไพรินทร์",date:"4 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-128-1517"},
-{name:"นาย โชคชัย คชเสนี",date:"5 กรกฎาคม 2569",loc:"phrapradaeng",phone:"066-036-8888"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"6 กรกฎาคม 2569",loc:"phrapradaeng",phone:"086-043-1997"},
-{name:"นาย สุริยะ คชเสนี",date:"7 กรกฎาคม 2569",loc:"phrapradaeng",phone:"099-216-6888"},
-{name:"นาย สำเริง น้อยวานิช",date:"8 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-558-1198"},
-{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"9 กรกฎาคม 2569",loc:"phrapradaeng",phone:"086-5050-846"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"10 กรกฎาคม 2569",loc:"phrapradaeng",phone:"080-6105-687"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"11 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-5476-861"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"12 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-682-3687"},
-{name:"นาย ประสพ ชุมศรี",date:"13 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-919-0430"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"14 กรกฎาคม 2569",loc:"phrapradaeng",phone:"061-609-4884"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"15 กรกฎาคม 2569",loc:"phrapradaeng",phone:"065-513-8570"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"16 กรกฎาคม 2569",loc:"phrapradaeng",phone:"080-232-9703"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"17 กรกฎาคม 2569",loc:"phrapradaeng",phone:"095-641-4255"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"18 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-501-0165"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"19 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-9259-969"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"20 กรกฎาคม 2569",loc:"phrapradaeng",phone:"086-043-1997"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"21 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-682-3687"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"22 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-853-8587"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"23 กรกฎาคม 2569",loc:"phrapradaeng",phone:"063-939-7829"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"24 กรกฎาคม 2569",loc:"phrapradaeng",phone:"085-152-1253"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"25 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-9259-969"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"26 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-303-4044"},
-{name:"นายปรัชญา สมบูรณ์",date:"27 กรกฎาคม 2569",loc:"phrapradaeng",phone:"098-9570-795"},
-{name:"นาย พุฒิ สมบูรณ์",date:"28 กรกฎาคม 2569",loc:"phrapradaeng",phone:"081-665-7687"},
-{name:"นาย โชคชัย คชเสนี",date:"29 กรกฎาคม 2569",loc:"phrapradaeng",phone:"066-036-8888"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"30 กรกฎาคม 2569",loc:"phrapradaeng",phone:"089-303-4044"},
-{name:"นาย สุริยะ คชเสนี",date:"31 กรกฎาคม 2569",loc:"phrapradaeng",phone:"099-216-6888"},
-// ---- สภ. พระประแดง สิงหาคม ----
-{name:"นาย โชคชัย คชเสนี",date:"1 สิงหาคม 2569",loc:"phrapradaeng",phone:"066-036-8888"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"2 สิงหาคม 2569",loc:"phrapradaeng",phone:"063-939-7829"},
-{name:"นายเสรี ศรีสุนาครัว",date:"3 สิงหาคม 2569",loc:"phrapradaeng",phone:"080-6202-189"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"4 สิงหาคม 2569",loc:"phrapradaeng",phone:"093-365-4718"},
-{name:"นาย สุริยะ คชเสนี",date:"5 สิงหาคม 2569",loc:"phrapradaeng",phone:"099-216-6888"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"6 สิงหาคม 2569",loc:"phrapradaeng",phone:"086-043-1997"},
-{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"7 สิงหาคม 2569",loc:"phrapradaeng",phone:"086-5050-846"},
-{name:"นาย รุจิกร ไพรินทร์",date:"8 สิงหาคม 2569",loc:"phrapradaeng",phone:"089-128-1517"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"9 สิงหาคม 2569",loc:"phrapradaeng",phone:"081-5476-861"},
-{name:"นาย ประสพ ชุมศรี",date:"10 สิงหาคม 2569",loc:"phrapradaeng",phone:"081-919-0430"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"11 สิงหาคม 2569",loc:"phrapradaeng",phone:"061-609-4884"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"12 สิงหาคม 2569",loc:"phrapradaeng",phone:"095-641-4255"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"13 สิงหาคม 2569",loc:"phrapradaeng",phone:"098-165-6465"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"14 สิงหาคม 2569",loc:"phrapradaeng",phone:"080-6105-687"},
-{name:"นาง จำรัส พลายสุขแสง",date:"15 สิงหาคม 2569",loc:"phrapradaeng",phone:"084-660-2012"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"16 สิงหาคม 2569",loc:"phrapradaeng",phone:"065-513-8570"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"17 สิงหาคม 2569",loc:"phrapradaeng",phone:"089-303-4044"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"18 สิงหาคม 2569",loc:"phrapradaeng",phone:"081-682-3687"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"19 สิงหาคม 2569",loc:"phrapradaeng",phone:"089-501-0165"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"20 สิงหาคม 2569",loc:"phrapradaeng",phone:"085-803-3978"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"21 สิงหาคม 2569",loc:"phrapradaeng",phone:"063-939-7829"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"22 สิงหาคม 2569",loc:"phrapradaeng",phone:"089-9259-969"},
-{name:"นายปรัชญา สมบูรณ์",date:"23 สิงหาคม 2569",loc:"phrapradaeng",phone:"098-9570-795"},
-{name:"นาย โชคชัย คชเสนี",date:"24 สิงหาคม 2569",loc:"phrapradaeng",phone:"066-036-8888"},
-{name:"นาย สำเริง น้อยวานิช",date:"25 สิงหาคม 2569",loc:"phrapradaeng",phone:"081-558-1198"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"26 สิงหาคม 2569",loc:"phrapradaeng",phone:"081-853-8587"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"27 สิงหาคม 2569",loc:"phrapradaeng",phone:"085-152-1253"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"28 สิงหาคม 2569",loc:"phrapradaeng",phone:"080-232-9703"},
-{name:"นาย พุฒิ สมบูรณ์",date:"29 สิงหาคม 2569",loc:"phrapradaeng",phone:"081-665-7687"},
-{name:"นาย โชคชัย คชเสนี",date:"30 สิงหาคม 2569",loc:"phrapradaeng",phone:"066-036-8888"},
-{name:"นาย สุริยะ คชเสนี",date:"31 สิงหาคม 2569",loc:"phrapradaeng",phone:"099-216-6888"},
-// ---- สภ. สำโรงใต้ มิถุนายน ----
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"1 มิถุนายน 2569",loc:"samrongtai",phone:"089-501-0165"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"2 มิถุนายน 2569",loc:"samrongtai",phone:"093-365-4718"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"3 มิถุนายน 2569",loc:"samrongtai",phone:"080-6105-687"},
-{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"4 มิถุนายน 2569",loc:"samrongtai",phone:"086-5050-846"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"5 มิถุนายน 2569",loc:"samrongtai",phone:"080-232-9703"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"6 มิถุนายน 2569",loc:"samrongtai",phone:"081-5476-861"},
-{name:"นาย สำเริง น้อยวานิช",date:"7 มิถุนายน 2569",loc:"samrongtai",phone:"081-558-1198"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"8 มิถุนายน 2569",loc:"samrongtai",phone:"089-303-4044"},
-{name:"นาย ประสพ ชุมศรี",date:"9 มิถุนายน 2569",loc:"samrongtai",phone:"081-919-0430"},
-{name:"นาย สุริยะ คชเสนี",date:"10 มิถุนายน 2569",loc:"samrongtai",phone:"099-216-6888"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"11 มิถุนายน 2569",loc:"samrongtai",phone:"081-853-8587"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"12 มิถุนายน 2569",loc:"samrongtai",phone:"085-152-1253"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"13 มิถุนายน 2569",loc:"samrongtai",phone:"086-043-1997"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"14 มิถุนายน 2569",loc:"samrongtai",phone:"061-609-4884"},
-{name:"ว่าที่ร้อยตรี วีรวัชร์ รักษ์นิธิวงศ์",date:"15 มิถุนายน 2569",loc:"samrongtai",phone:"080-276-7555"},
-{name:"นายปรัชญา สมบูรณ์",date:"16 มิถุนายน 2569",loc:"samrongtai",phone:"098-9570-795"},
-{name:"นาย รุจิกร ไพรินทร์",date:"17 มิถุนายน 2569",loc:"samrongtai",phone:"089-128-1517"},
-{name:"นายเสรี ศรีสุนาครัว",date:"18 มิถุนายน 2569",loc:"samrongtai",phone:"080-6202-189"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"19 มิถุนายน 2569",loc:"samrongtai",phone:"095-641-4255"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"20 มิถุนายน 2569",loc:"samrongtai",phone:"081-682-3687"},
-{name:"นาง จำรัส พลายสุขแสง",date:"21 มิถุนายน 2569",loc:"samrongtai",phone:"084-660-2012"},
-{name:"นาย สำเริง น้อยวานิช",date:"22 มิถุนายน 2569",loc:"samrongtai",phone:"081-558-1198"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"23 มิถุนายน 2569",loc:"samrongtai",phone:"098-165-6465"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"24 มิถุนายน 2569",loc:"samrongtai",phone:"065-513-8570"},
-{name:"นาย พุฒิ สมบูรณ์",date:"25 มิถุนายน 2569",loc:"samrongtai",phone:"081-665-7687"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"26 มิถุนายน 2569",loc:"samrongtai",phone:"063-939-7829"},
-{name:"นาย รุจิกร ไพรินทร์",date:"27 มิถุนายน 2569",loc:"samrongtai",phone:"089-128-1517"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"28 มิถุนายน 2569",loc:"samrongtai",phone:"063-939-7829"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"29 มิถุนายน 2569",loc:"samrongtai",phone:"085-803-3978"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"30 มิถุนายน 2569",loc:"samrongtai",phone:"089-9259-969"},
-// ---- สภ. สำโรงใต้ กรกฎาคม ----
-{name:"นายปรัชญา สมบูรณ์",date:"1 กรกฎาคม 2569",loc:"samrongtai",phone:"098-9570-795"},
-{name:"นาย สาคร มนต์นำโชค",date:"2 กรกฎาคม 2569",loc:"samrongtai",phone:"099-617-7391"},
-{name:"นาย รุจิกร ไพรินทร์",date:"3 กรกฎาคม 2569",loc:"samrongtai",phone:"089-128-1517"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"4 กรกฎาคม 2569",loc:"samrongtai",phone:"086-043-1997"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"5 กรกฎาคม 2569",loc:"samrongtai",phone:"081-5476-861"},
-{name:"นาย สำเริง น้อยวานิช",date:"6 กรกฎาคม 2569",loc:"samrongtai",phone:"081-558-1198"},
-{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"7 กรกฎาคม 2569",loc:"samrongtai",phone:"086-5050-846"},
-{name:"นาย สุริยะ คชเสนี",date:"8 กรกฎาคม 2569",loc:"samrongtai",phone:"099-216-6888"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"9 กรกฎาคม 2569",loc:"samrongtai",phone:"093-365-4718"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"10 กรกฎาคม 2569",loc:"samrongtai",phone:"085-152-1253"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"11 กรกฎาคม 2569",loc:"samrongtai",phone:"095-641-4255"},
-{name:"นาย ประสพ ชุมศรี",date:"12 กรกฎาคม 2569",loc:"samrongtai",phone:"081-919-0430"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"13 กรกฎาคม 2569",loc:"samrongtai",phone:"061-609-4884"},
-{name:"นาย ประสพ ชุมศรี",date:"14 กรกฎาคม 2569",loc:"samrongtai",phone:"081-919-0430"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"15 กรกฎาคม 2569",loc:"samrongtai",phone:"089-9259-969"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"16 กรกฎาคม 2569",loc:"samrongtai",phone:"089-501-0165"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"17 กรกฎาคม 2569",loc:"samrongtai",phone:"080-6105-687"},
-{name:"นาง จำรัส พลายสุขแสง",date:"18 กรกฎาคม 2569",loc:"samrongtai",phone:"084-660-2012"},
-{name:"นายเสรี ศรีสุนาครัว",date:"19 กรกฎาคม 2569",loc:"samrongtai",phone:"080-6202-189"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"20 กรกฎาคม 2569",loc:"samrongtai",phone:"081-853-8587"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"21 กรกฎาคม 2569",loc:"samrongtai",phone:"098-165-6465"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"22 กรกฎาคม 2569",loc:"samrongtai",phone:"089-303-4044"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"23 กรกฎาคม 2569",loc:"samrongtai",phone:"080-232-9703"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"24 กรกฎาคม 2569",loc:"samrongtai",phone:"063-939-7829"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"25 กรกฎาคม 2569",loc:"samrongtai",phone:"081-682-3687"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"26 กรกฎาคม 2569",loc:"samrongtai",phone:"065-513-8570"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"27 กรกฎาคม 2569",loc:"samrongtai",phone:"085-803-3978"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"28 กรกฎาคม 2569",loc:"samrongtai",phone:"086-043-1997"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"29 กรกฎาคม 2569",loc:"samrongtai",phone:"089-9259-969"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"30 กรกฎาคม 2569",loc:"samrongtai",phone:"089-817-3231"},
-{name:"นาย พุฒิ สมบูรณ์",date:"31 กรกฎาคม 2569",loc:"samrongtai",phone:"081-665-7687"},
-// ---- สภ. สำโรงใต้ สิงหาคม ----
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"1 สิงหาคม 2569",loc:"samrongtai",phone:"085-803-3978"},
-{name:"นาย ไพโรจน์ พุ่มเดช",date:"2 สิงหาคม 2569",loc:"samrongtai",phone:"081-5476-861"},
-{name:"นาย หาญก้องภพสหรัฐ แสนปลื้ม",date:"3 สิงหาคม 2569",loc:"samrongtai",phone:"061-609-4884"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"4 สิงหาคม 2569",loc:"samrongtai",phone:"089-9259-969"},
-{name:"นาย ประสพ ชุมศรี",date:"5 สิงหาคม 2569",loc:"samrongtai",phone:"081-919-0430"},
-{name:"นาย เรืองกิตติ์ คงสบาย",date:"6 สิงหาคม 2569",loc:"samrongtai",phone:"085-152-1253"},
-{name:"นาย รุจิกร ไพรินทร์",date:"7 สิงหาคม 2569",loc:"samrongtai",phone:"089-128-1517"},
-{name:"นางสาว สุนันทา ลิ้มศริ",date:"8 สิงหาคม 2569",loc:"samrongtai",phone:"086-043-1997"},
-{name:"นาย สมบูรณ์ ปราบใหญ่",date:"9 สิงหาคม 2569",loc:"samrongtai",phone:"089-303-4044"},
-{name:"นาย สำเริง น้อยวานิช",date:"10 สิงหาคม 2569",loc:"samrongtai",phone:"081-558-1198"},
-{name:"นายภาณุวัฒน์ จุ้ยศิริ",date:"11 สิงหาคม 2569",loc:"samrongtai",phone:"086-5050-846"},
-{name:"นาย สุริยะ คชเสนี",date:"12 สิงหาคม 2569",loc:"samrongtai",phone:"099-216-6888"},
-{name:"นาย สุวัฒน์ ชุมพร",date:"13 สิงหาคม 2569",loc:"samrongtai",phone:"093-365-4718"},
-{name:"นาย วัลลภ จงรุ่งเรืองไสว",date:"14 สิงหาคม 2569",loc:"samrongtai",phone:"089-501-0165"},
-{name:"นาย จิตติพงศ์ สะตะ",date:"15 สิงหาคม 2569",loc:"samrongtai",phone:"095-641-4255"},
-{name:"นาย สำเริง น้อยวานิช",date:"16 สิงหาคม 2569",loc:"samrongtai",phone:"081-558-1198"},
-{name:"นายปรัชญา สมบูรณ์",date:"17 สิงหาคม 2569",loc:"samrongtai",phone:"098-9570-795"},
-{name:"นาย พลสิทธิ์ อมรินทร์เทวา",date:"18 สิงหาคม 2569",loc:"samrongtai",phone:"098-165-6465"},
-{name:"นาย โชตินันต์ แช่มอุษา",date:"19 สิงหาคม 2569",loc:"samrongtai",phone:"080-232-9703"},
-{name:"นาย โรจ จิรัชญาเจริญ",date:"20 สิงหาคม 2569",loc:"samrongtai",phone:"063-939-7829"},
-{name:"นายอนันตเดช ทิพเลิศ",date:"21 สิงหาคม 2569",loc:"samrongtai",phone:"080-6105-687"},
-{name:"นาย ถิราวุธ เพชรชนะ",date:"22 สิงหาคม 2569",loc:"samrongtai",phone:"081-682-3687"},
-{name:"นายเสรี ศรีสุนาครัว",date:"23 สิงหาคม 2569",loc:"samrongtai",phone:"080-6202-189"},
-{name:"นางสาว ธนัชพร จงรุ่งเรืองไสว",date:"24 สิงหาคม 2569",loc:"samrongtai",phone:"065-513-8570"},
-{name:"นาย ชัยวัฒน์ ตันติวัฒนวัลลภ",date:"25 สิงหาคม 2569",loc:"samrongtai",phone:"085-803-3978"},
-{name:"นาย บพิธ ประโยชน์คุณากร",date:"26 สิงหาคม 2569",loc:"samrongtai",phone:"089-817-3231"},
-{name:"นาง จำรัส พลายสุขแสง",date:"27 สิงหาคม 2569",loc:"samrongtai",phone:"084-660-2012"},
-{name:"พ.ต.อ. วิชัย ยุติธรรม",date:"28 สิงหาคม 2569",loc:"samrongtai",phone:"081-853-8587"},
-{name:"นาย โชคชัย คชเสนี",date:"29 สิงหาคม 2569",loc:"samrongtai",phone:"066-036-8888"},
-{name:"นางสาววิลาวัณย์ วัฒนวินิน",date:"30 สิงหาคม 2569",loc:"samrongtai",phone:"089-9259-969"},
-{name:"นาย พุฒิ สมบูรณ์",date:"31 สิงหาคม 2569",loc:"samrongtai",phone:"081-665-7687"},
+{
+const S=[
+ {t:'เข้าแอป ThaiD',d:'เปิดแอป ยืนยันตัวตนด้วย PIN',scr:()=>`<div class="bar">ThaiD</div><div class="body"><div class="stat">ยินดีต้อนรับ<strong>เข้าสู่ระบบแล้ว</strong></div><div class="tile"><i></i>บัตรประชาชนดิจิทัล</div><div class="tile"><i></i>บริการภาครัฐ</div></div>${tabs(-1)}`},
+ {t:'เลือก "เอกสาร"',d:'แถบเมนูด้านล่างของแอป',scr:()=>`<div class="bar">ThaiD</div><div class="body"><div class="tile"><i></i>บัตรประชาชนดิจิทัล</div><div class="tile"><i></i>บริการภาครัฐ</div><div class="stat">กดที่แถบ<strong>เอกสาร ↓</strong></div></div>${tabs(1)}`},
+ {t:'เลือก "ทะเบียนสมรส"',d:'ดูสถานะที่หน้าจอแสดง',scr:()=>`<div class="bar">เอกสาร</div><div class="body"><div class="tile"><i></i>ทะเบียนบ้าน</div><div class="tile hi"><i></i>ทะเบียนสมรส</div><div class="tile"><i></i>เอกสารอื่น ๆ</div></div>${tabs(1)}`}
 ];
+function tabs(h){return `<div class="tabs">${['หน้าหลัก','เอกสาร','บริการ','ตั้งค่า'].map((x,i)=>`<span class="${i===h?'hi':''}">${x}</span>`).join('')}</div>`}
+const st=document.getElementById('steps'),scr=document.getElementById('scr');
+let cur=0;
+function show(i){cur=i;st.innerHTML=S.map((s,k)=>`<li><button data-i="${k}" aria-pressed="${k===i}"><span class="n">${k+1}</span><span><b>${s.t}</b><small>${s.d}</small></span></button></li>`).join('');scr.innerHTML=S[i].scr()}
+st.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(2);
 
-const locLabel={court:"ศาลจังหวัด",samutprakarn:"สภ.พระสมุทรเจดีย์",bankhlongsuon:"สภ.บ้านคลองสวน",phrapradaeng:"สภ.พระประแดง",samrongtai:"สภ.สำโรงใต้"};
-const months=["มิถุนายน","กรกฎาคม","สิงหาคม"];
-function norm(n){return n.replace(/\s+/g,' ').trim().replace(/^(นาย|นาง|นางสาว|ว่าที่ร้อยตรี|พ\.ต\.อ\.|พ\.ต\.อ)\s*/,'').trim();}
-function getMonth(d){for(const m of months)if(d.includes(m))return m;return '';}
-function parseDN(s){const m=s.match(/(\d+)\s+(มิถุนายน|กรกฎาคม|สิงหาคม)/);if(!m)return 0;return {มิถุนายน:6,กรกฎาคม:7,สิงหาคม:8}[m[2]]*100+parseInt(m[1]);}
-function dSort(a,b){return parseDN(a)-parseDN(b);}
-
-function findConflicts(){
-  const m={};
-  rawData.forEach(r=>{const k=norm(r.name)+'|'+r.date;if(!m[k])m[k]=[];m[k].push(r);});
-  const out=[];
-  for(const k in m){const e=m[k];const ls=[...new Set(e.map(x=>x.loc))];if(ls.length>1)out.push({key:k,entries:e,name:e[0].name,date:e[0].date,locs:ls});}
-  return out.sort((a,b)=>dSort(a.date,b.date));
+const O=[
+ {k:'reg',l:'ขึ้น "จดทะเบียนสมรส"',cls:'stop',stamp:'อย่า<br>ไปยุ่ง',h:'มีคู่สมรสตามกฎหมายแล้ว — ถอยออกมา',p:'คนนี้จดทะเบียนสมรสอยู่ ถ้าเข้าไปมีความสัมพันธ์เชิงชู้สาวอย่างเปิดเผย คู่สมรสของเขามีสิทธิฟ้องเรียกค่าทดแทนจากคุณได้ อย่าเสี่ยง'},
+ {k:'none',l:'ไม่พบข้อมูลการสมรส',cls:'go',stamp:'ไม่พบ<br>การจด',h:'ไม่มีการจดทะเบียนสมรส',p:'ตามกฎหมายยังไม่มีคู่สมรส แต่ไม่ได้แปลว่าไม่มีแฟนหรือคู่ที่อยู่กินด้วยกัน ถามตรง ๆ และสังเกตเพิ่มด้วย'},
+ {k:'div',l:'ขึ้น "หย่า" / จดทะเบียนหย่าแล้ว',cls:'go',stamp:'หย่า<br>แล้ว',h:'เคยสมรส แต่หย่าแล้ว',p:'ตรวจดูว่ารายการล่าสุดเป็นการหย่าจริง ถ้ามีรายการจดทะเบียนสมรสใหม่หลังการหย่า ให้ถือว่า "จดทะเบียนสมรส" อยู่'},
+ {k:'na',l:'เปิดไม่ได้ / ไม่ยอมให้ดู',cls:'warn',stamp:'ระวัง<br>ไว้ก่อน',h:'ยังสรุปไม่ได้',p:'ถ้าไม่ยอมเปิดให้ดู ให้ถือว่ายังไม่ผ่าน ตรวจซ้ำที่สำนักงานเขตหรืออำเภอ ต้องให้เจ้าตัวไปขอเอง'}
+];
+const op=document.getElementById('opts'),res=document.getElementById('res');
+function pick(k){op.innerHTML=O.map(o=>`<button data-k="${o.k}" aria-pressed="${o.k===k}">${o.l}</button>`).join('');const o=O.find(x=>x.k===k);res.innerHTML=o?`<div class="stamp ${o.cls}">${o.stamp}</div><div><h3 class="${o.cls}">${o.h}</h3><p>${o.p}</p></div>`:''}
+op.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
+pick('reg');
 }
-const conflicts=findConflicts();
-const confKeys=new Set(conflicts.map(c=>c.key));
-function isCon(r){return confKeys.has(norm(r.name)+'|'+r.date);}
-
-let fMonth='all', fLoc='all', fSearch='', fConflict=false, activeTab='calendar';
-
-function getFiltered(){
-  return rawData.filter(r=>{
-    if(fMonth!=='all'&&!r.date.includes(fMonth))return false;
-    if(fLoc!=='all'&&r.loc!==fLoc)return false;
-    if(fSearch&&!r.name.toLowerCase().includes(fSearch))return false;
-    if(fConflict&&!isCon(r))return false;
-    return true;
-  });
-}
-
-function setMonth(btn){
-  fMonth=btn.dataset.val;
-  document.querySelectorAll('#monthBtns .fbtn').forEach(b=>b.classList.toggle('active',b===btn));
-  renderAll();
-}
-function setLoc(btn){
-  fLoc=btn.dataset.val;
-  document.querySelectorAll('#locBtns .fbtn').forEach(b=>b.classList.toggle('active',b===btn));
-  renderAll();
-}
-function onSearch(inp){
-  fSearch=inp.value.trim().toLowerCase();
-  document.getElementById('clearBtn').style.display=fSearch?'flex':'none';
-  renderAll();
-}
-function clearSearch(){
-  document.getElementById('searchInput').value='';
-  fSearch='';
-  document.getElementById('clearBtn').style.display='none';
-  renderAll();
-}
-function toggleConflict(){
-  fConflict=!fConflict;
-  document.getElementById('conflictBtn').classList.toggle('active',fConflict);
-  if(fConflict)switchTabDirect('conflicts');
-  renderAll();
-}
-function resetAll(){
-  fMonth='all';fLoc='all';fSearch='';fConflict=false;
-  document.getElementById('searchInput').value='';
-  document.getElementById('clearBtn').style.display='none';
-  document.getElementById('conflictBtn').classList.remove('active');
-  document.querySelectorAll('#monthBtns .fbtn').forEach(b=>b.classList.toggle('active',b.dataset.val==='all'));
-  document.querySelectorAll('#locBtns .fbtn').forEach(b=>b.classList.toggle('active',b.dataset.val==='all'));
-  renderAll();
-}
-
-function switchTab(tab,btn){
-  activeTab=tab;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-  document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById(tab+'View').classList.add('active');
-  if(tab==='swap') renderSwap();
-  else renderAll();
-}
-function switchTabDirect(tab){
-  activeTab=tab;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.id==='tab-'+tab));
-  document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById(tab+'View').classList.add('active');
-}
-
-function openInBrowser(){
-  const url=window.location.href;
-
-  const intentUrl='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
-  window.location.href=intentUrl;
-
-  setTimeout(()=>{
-    alert('กรุณาคัดลอกลิงก์นี้แล้วเปิดใน Chrome:\n'+url);
-  },500);
-}
-
-function renderAll(){
-  const data=getFiltered();
-
-  const uniq=new Set(data.map(r=>norm(r.name)));
-  const cm=conflicts.filter(c=>fMonth==='all'||c.date.includes(fMonth)).length;
-  document.getElementById('statsBar').innerHTML=
-    `<span class="stat">รายการ: <strong>${data.length}</strong></span>`+
-    `<span class="stat">ทนาย: <strong>${uniq.size}</strong> คน</span>`+
-    `<span class="stat" style="background:#fff5f5;border-color:#fc8181;">⚠️ ซ้ำซ้อน: <strong style="color:#c53030">${cm}</strong></span>`;
-
-  const banner=document.getElementById('conflictBanner');
-  if(conflicts.length){
-    banner.classList.add('show');
-    banner.innerHTML=`<h3>⚠️ พบทนายที่ถูกนัด 2 สถานที่ในวันเดียวกัน (${conflicts.length} รายการ)</h3>`+
-      conflicts.map(c=>`<div class="conflict-item"><strong>${c.name}</strong> — <strong>${c.date}</strong><br>${c.locs.map(l=>`<span class="badge badge-${l}">${locLabel[l]}</span>`).join(' ')}</div>`).join('');
-  } else banner.classList.remove('show');
-
-  if(activeTab==='calendar') renderCal(data);
-  else if(activeTab==='bylawyer') renderByLawyer(data);
-  else renderConf();
-}
-
-function renderCal(data){
-  const el=document.getElementById('calendarView');
-  if(!data.length){el.innerHTML='<div class="no-results">ไม่พบข้อมูล</div>';return;}
-  const byM={};
-  data.forEach(r=>{const mo=getMonth(r.date);if(!byM[mo])byM[mo]={};if(!byM[mo][r.date])byM[mo][r.date]=[];byM[mo][r.date].push(r);});
-  let h='';
-  for(const mo of months){
-    if(!byM[mo])continue;
-    h+=`<div class="month-title">📅 เดือน${mo} 2569</div>`;
-    const ds=Object.keys(byM[mo]).sort(dSort);
-    for(const d of ds){
-      const entries=byM[mo][d];
-      const hasConf=entries.some(e=>isCon(e));
-      const locCount=new Set(entries.map(e=>e.loc)).size;
-      h+=`<div style="background:white;border-radius:10px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,0.08);overflow:hidden;${hasConf?'border:2px solid #fc8181;':'border:1px solid #e2e8f0;'}">`;
-      h+=`<div style="background:${hasConf?'#fff5f5':'#ebf8ff'};padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid ${hasConf?'#fed7d7':'#bee3f8'};">`;
-      h+=`<div style="font-weight:800;font-size:0.95rem;color:${hasConf?'#c53030':'#2b6cb0'};">${hasConf?'⚠️ ':''}📅 ${d.replace(' 2569','')}</div>`;
-      h+=`<div style="font-size:0.75rem;color:#718096;">${entries.length} คน · ${locCount} สถานที่</div>`;
-      h+='</div>';
-      entries.forEach((e,i)=>{
-        const cf=isCon(e);
-        const isLast=i===entries.length-1;
-        h+=`<div style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;${!isLast?'border-bottom:1px solid #f0f4f8;':''}${cf?'background:#fff9f9;':''}">`;
-        h+=`<div style="flex:1;min-width:0;">`;
-        h+=`<div style="font-weight:600;font-size:0.85rem;"><span class="badge badge-${e.loc}">${locLabel[e.loc]}</span>${cf?' <span style="background:#fc8181;color:white;font-size:0.7rem;padding:1px 5px;border-radius:6px;">ซ้ำ!</span>':''}</div>`;
-        h+=`<div style="font-size:0.88rem;margin-top:3px;color:#2d3748;">${e.name}</div>`;
-        h+=`</div>`;
-        h+=`<div style="white-space:nowrap;font-size:0.82rem;"><a href="tel:${e.phone}" style="color:#3182ce;text-decoration:none;">📞${e.phone}</a></div>`;
-        h+='</div>';
-      });
-      h+='</div>';
-    }
-  }
-  el.innerHTML=h;
-}
-
-function renderByLawyer(data){
-  const el=document.getElementById('bylawyerView');
-  if(!data.length){el.innerHTML='<div class="no-results">ไม่พบข้อมูล</div>';return;}
-  const byN={};
-  data.forEach(r=>{if(!byN[r.name])byN[r.name]=[];byN[r.name].push(r);});
-  const names=Object.keys(byN).sort();
-  let h='';
-  for(const name of names){
-    const ents=byN[name].sort((a,b)=>dSort(a.date,b.date));
-    const hasCf=ents.some(e=>isCon(e));
-    h+=`<div class="lawyer-card">`;
-    h+=`<div class="lawyer-name">${hasCf?'⚠️ ':''}<strong>${name}</strong> <span style="font-weight:normal;font-size:0.8rem;color:#718096"><a href="tel:${ents[0].phone}" style="color:#3182ce">📞 ${ents[0].phone}</a></span></div>`;
-    h+=`<div class="lawyer-duties">`;
-    ents.forEach(e=>{
-      const cf=isCon(e);
-      h+=`<span class="duty-tag loc-${e.loc}${cf?' conflict-tag-duty':''}">${e.date.replace(' 2569','')} ${locLabel[e.loc]}</span>`;
-    });
-    h+='</div></div>';
-  }
-  el.innerHTML=h;
-}
-
-function renderConf(){
-  const el=document.getElementById('conflictsView');
-  const filtered=conflicts.filter(c=>{
-    if(fMonth!=='all'&&!c.date.includes(fMonth))return false;
-    if(fSearch&&!c.name.toLowerCase().includes(fSearch))return false;
-    return true;
-  });
-  if(!filtered.length){el.innerHTML='<div class="no-results" style="color:#38a169">✅ ไม่พบการนัดซ้ำซ้อน</div>';return;}
-  let h=`<div style="color:#c53030;font-weight:700;margin-bottom:10px">⚠️ พบ ${filtered.length} รายการที่ซ้ำซ้อน</div>`;
-  filtered.forEach(c=>{
-    h+=`<div class="conf-card">`;
-    h+=`<div class="conf-name">⚠️ ${c.name}</div>`;
-    h+=`<div class="conf-date">📅 ${c.date}</div>`;
-    h+=`<div>${c.locs.map(l=>`<span class="badge badge-${l}">${locLabel[l]}</span>`).join(' ')}</div>`;
-    h+='</div>';
-  });
-  el.innerHTML=h;
-}
-
-let swapLog = JSON.parse(localStorage.getItem('swapLog')||'[]');
-
-function saveSwap(){localStorage.setItem('swapLog',JSON.stringify(swapLog));}
-
-function getAllNames(){
-  return [...new Set(rawData.map(r=>r.name))].sort();
-}
-
-function renderSwap(){
-  const el=document.getElementById('swapView');
-  const names=getAllNames();
-  const nameOpts=names.map(n=>`<option value="${n}">${n}</option>`).join('');
-  const locOpts=Object.entries({all:'-- ทุกสถานที่ --',court:'ศาลจังหวัด',samutprakarn:'สภ.พระสมุทรเจดีย์',bankhlongsuon:'สภ.บ้านคลองสวน',phrapradaeng:'สภ.พระประแดง',samrongtai:'สภ.สำโรงใต้'}).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-  const monthOpts=['มิถุนายน','กรกฎาคม','สิงหาคม'].map(m=>`<option value="${m}">${m} 2569</option>`).join('');
-
-  let logHtml='';
-  if(swapLog.length===0){
-    logHtml='<div class="swap-empty">ยังไม่มีการบันทึกสลับเวร</div>';
-  } else {
-    logHtml=[...swapLog].reverse().map((s,ri)=>{
-      const i=swapLog.length-1-ri;
-      return `<div class="swap-card">
-        <button class="swap-del" onclick="delSwap(${i})">ลบ</button>
-        <div class="swap-who">🔄 ${s.from} ↔ ${s.to}</div>
-        <div class="swap-detail">
-          📅 ${s.date} &nbsp;|&nbsp; 📍 ${locLabel[s.loc]||s.loc}<br>
-          📝 ${s.note||'-'}<br>
-          <span style="font-size:0.75rem;color:#b0bec5">บันทึกเมื่อ ${s.savedAt}</span>
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  el.innerHTML=`
-    <div class="swap-form">
-      <h3>🔄 บันทึกการสลับเวร</h3>
-      <div class="form-row">
-        <label class="form-label">👤 ทนายคนที่ 1 (ผู้สลับออก)</label>
-        <select class="form-select" id="swapFrom"><option value="">-- เลือกทนาย --</option>${nameOpts}</select>
-      </div>
-      <div class="form-row">
-        <label class="form-label">👤 ทนายคนที่ 2 (ผู้สลับเข้า)</label>
-        <select class="form-select" id="swapTo"><option value="">-- เลือกทนาย --</option>${nameOpts}</select>
-      </div>
-      <div class="form-row">
-        <label class="form-label">📍 สถานที่</label>
-        <select class="form-select" id="swapLoc">${locOpts}</select>
-      </div>
-      <div class="form-row">
-        <label class="form-label">📅 เดือน</label>
-        <select class="form-select" id="swapMonth">${monthOpts}</select>
-      </div>
-      <div class="form-row">
-        <label class="form-label">🔢 วันที่</label>
-        <input class="form-input" type="number" id="swapDay" min="1" max="31" placeholder="เช่น 15">
-      </div>
-      <div class="form-row">
-        <label class="form-label">📝 หมายเหตุ (ถ้ามี)</label>
-        <input class="form-input" type="text" id="swapNote" placeholder="เช่น ติดธุระ, ป่วย">
-      </div>
-      <button class="swap-submit" onclick="addSwap()">✅ บันทึกการสลับเวร</button>
-    </div>
-
-    <div style="font-weight:700;font-size:0.9rem;color:#2b6cb0;margin-bottom:8px;">
-      📋 ประวัติการสลับเวร (${swapLog.length} รายการ)
-    </div>
-    ${logHtml}
-  `;
-}
-
-function addSwap(){
-  const from=document.getElementById('swapFrom').value;
-  const to=document.getElementById('swapTo').value;
-  const loc=document.getElementById('swapLoc').value;
-  const month=document.getElementById('swapMonth').value;
-  const day=document.getElementById('swapDay').value;
-  const note=document.getElementById('swapNote').value.trim();
-
-  if(!from){alert('กรุณาเลือกทนายคนที่ 1');return;}
-  if(!to){alert('กรุณาเลือกทนายคนที่ 2');return;}
-  if(from===to){alert('ทนายทั้งสองคนต้องไม่ใช่คนเดียวกัน');return;}
-  if(!day){alert('กรุณาระบุวันที่');return;}
-
-  const dateStr=`${day} ${month} 2569`;
-  const now=new Date();
-  const savedAt=`${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()+543} ${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} น.`;
-
-  swapLog.push({from,to,loc,date:dateStr,note,savedAt});
-  saveSwap();
-  renderSwap();
-
-  document.getElementById('swapView').scrollTop=0;
-}
-
-function delSwap(i){
-  if(!confirm('ลบรายการนี้?'))return;
-  swapLog.splice(i,1);
-  saveSwap();
-  renderSwap();
-}
-
-renderAll();
 </script>
 </body>
 </html>
